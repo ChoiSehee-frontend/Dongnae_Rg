@@ -1,0 +1,81 @@
+/* V4: restore planning analysis and neighborhood participation without crowding the map. */
+.dn-v4-topnav{display:flex;align-items:center;gap:5px;margin-left:auto;white-space:nowrap}
+.dn-v4-topnav button{border:0;background:transparent;border-radius:10px;padding:12px 13px;font-size:14px;font-weight:700;color:#61736a;min-height:44px}
+.dn-v4-topnav button:hover{background:#f3f7f4;color:#215d4b}
+.dn-v4-topnav button.active{background:#eaf4ee;color:#215d4b}
+.dn-v4-topnav button.active::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#215d4b;margin-right:7px;vertical-align:2px}
+.dn-v4-full{background:white;border:1px solid #e1e9e3;border-radius:22px;overflow:hidden;min-height:570px;box-shadow:0 10px 34px rgba(28,61,47,.035)}
+.dn-v4-hero{padding:40px 44px 34px;display:flex;gap:24px;align-items:center;justify-content:space-between;background:linear-gradient(125deg,#f1f8f3,#fff)}
+.dn-v4-hero--plan{border-bottom:1px solid #e2e9e5}
+.dn-v4-hero--participation{background:linear-gradient(125deg,#f3f7fb,#fff);border-bottom:1px solid #e2e9e5}
+.dn-v4-eyebrow{font-size:12px;letter-spacing:.1em;font-weight:800;color:#4a7762}
+.dn-v4-hero h2{font-size:29px;letter-spacing:-.045em;margin:8px 0;color:#203d31;line-height:1.3}
+.dn-v4-hero p{font-size:16px;color:#566b5f;line-height:1.6;word-break:keep-all}
+.dn-v4-hero button{border:1px solid #bdd2c6;color:#215d4b;padding:12px 16px;border-radius:11px;white-space:nowrap;font-size:14px;font-weight:700;background:white;min-height:48px}
+.dn-v4-plan-disclaimer,.dn-v4-metric-caution{margin:23px 40px 0;padding:16px 20px;border-radius:12px;background:#f4f7f5;border-left:3px solid #789a86}
+.dn-v4-plan-disclaimer strong,.dn-v4-metric-caution strong{font-size:15px;color:#244735}
+.dn-v4-plan-disclaimer p,.dn-v4-metric-caution p{font-size:14px;line-height:1.7;margin-top:6px;color:#4d6756;word-break:keep-all}
+.dn-v4-subnav{margin:26px 40px 0;display:flex;gap:6px;border-bottom:1px solid #e2e8e3;overflow-x:auto}
+.dn-v4-subnav button{background:transparent;border:0;border-bottom:3px solid transparent;padding:12px 16px;min-height:48px;white-space:nowrap;font-size:15px;font-weight:700;color:#62736c}
+.dn-v4-subnav button.active{color:#215d4b;border-bottom-color:#215d4b}
+.dn-v4-deep-content{padding:26px 40px 52px;max-width:1250px;margin:0 auto}
+.dn-v4-deep-content .journey-content{margin:0 auto;width:100%;max-width:1000px}
+.dn-v4-deep-content .journey-heading h2{font-size:24px;margin-bottom:8px}
+.dn-v4-deep-content .journey-heading p,.dn-v4-deep-content .gk-town-list-head p{font-size:15px;line-height:1.6}
+.dn-v4-metric-caution{margin:0 0 24px}
+.dn-v4-deep-content .td-board{max-width:1050px;margin:auto}
+.dn-v4-deep-content .gk-town-projects{gap:12px}
+.dn-v4-deep-content button{min-height:44px}
+.dn-v4-participation-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(275px,.75fr);gap:28px;padding:34px 42px 46px;align-items:start}
+.dn-v4-voice-main,.dn-v4-voice-aside{border:1px solid #e3eae5;background:white;border-radius:17px;padding:26px}
+.dn-v4-voice-main h3,.dn-v4-voice-aside h3{font-size:20px;line-height:1.4;color:#25382d;letter-spacing:-.02em}
+.dn-v4-soft{color:#66786e;font-size:14px;line-height:1.65;margin:8px 0 24px!important}
+.dn-v4-voice-aside{background:#f8faf8}
+.dn-v4-voice-aside>p{color:#53665b;font-size:15px;line-height:1.7;margin-top:12px!important}
+.dn-v4-voice-aside ul{padding-left:20px;color:#3a5342;font-size:15px;line-height:1.85;margin:15px 0}
+.dn-v4-voice-aside .dn-v4-source-note{font-size:13px;color:#738176}
+.dn-v4-privacy{margin-top:22px;border:1px solid #d4e5d8;background:#edf6f0;border-radius:12px;padding:16px}
+.dn-v4-privacy strong{font-size:14px;color:#215d4b}
+.dn-v4-privacy p{font-size:13px;color:#516c5b;line-height:1.7;margin-top:8px}
+.dn-v4-participation .voice-form{display:grid;gap:16px}
+.dn-v4-participation .voice-form label{font-size:14px;display:grid;gap:8px;color:#33463b;font-weight:700}
+.dn-v4-participation .voice-form input,.dn-v4-participation .voice-form textarea{width:100%;min-height:46px;border:1px solid #c7d4cc;border-radius:10px;padding:12px;font-size:16px;font-weight:400;background:white;color:#22302b}
+.dn-v4-participation .voice-form textarea{min-height:100px;resize:vertical}
+.dn-v4-participation .voice-form label span{font-size:12px;color:#738276}
+.dn-v4-participation .voice-actions{display:flex;gap:10px;margin-top:4px;flex-wrap:wrap}
+.dn-v4-participation .voice-actions button{border:0;background:#215d4b;color:white;padding:13px 20px;border-radius:10px;min-height:48px;font-weight:700}
+.dn-v4-participation .voice-actions button+button{background:#f0f3f1;color:#526b5b}
+.dn-v4-participation .voice-storage-note{font-size:13px;color:#63786a}
+.dn-v4-participation .voice-saved-note{margin-top:24px;padding:18px;border-radius:12px;background:#f1f7f3}
+.dn-v4-deeper-link{width:100%;display:flex;align-items:center;gap:11px;padding:15px 13px;background:#f2f0fa;border:1px solid #e2dbf2;border-radius:12px;color:#594b83;margin:0 0 19px;text-align:left;min-height:65px}
+.dn-v4-deeper-link span{flex:1;display:grid;gap:3px}
+.dn-v4-deeper-link strong{font-size:14px;line-height:1.45}
+.dn-v4-deeper-link small{font-size:12px;color:#76688d}
+.dn-v4-benefits{display:grid;gap:12px;margin:0 0 20px}
+.dn-v4-benefit-head{display:flex;flex-direction:column;gap:4px;margin-bottom:3px}
+.dn-v4-benefit-head strong{font-size:16px;letter-spacing:-.02em;color:#284836}
+.dn-v4-benefit-head>span{font-size:12px;color:#687a6e}
+.dn-v4-benefit-card{border:1px solid #dce9df;border-radius:14px;padding:16px;background:#fbfdfb;display:grid;gap:9px}
+.dn-v4-benefit-title{display:grid;gap:4px}
+.dn-v4-benefit-title span{font-size:12px;color:#3c7760;font-weight:700}
+.dn-v4-benefit-title strong{font-size:16px;color:#243d30}
+.dn-v4-benefit-summary{font-size:14px;color:#596e60;line-height:1.6}
+.dn-v4-benefit-card dl{margin:0;display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px;font-size:14px;line-height:1.55}
+.dn-v4-benefit-card dt{color:#526958;font-weight:700}
+.dn-v4-benefit-card dd{margin:0;color:#3e5146;word-break:keep-all}
+.dn-v4-benefit-expand{display:flex;align-items:center;justify-content:space-between;gap:7px;border:0;padding:9px 0;background:transparent;border-top:1px solid #e6eee7;color:#35624a;font-size:13px;font-weight:700;text-align:left;min-height:44px}
+.dn-v4-benefit-extra{font-size:13px;line-height:1.65;color:#50695a;background:#eef5ee;border-radius:9px;padding:11px}
+.dn-v4-benefit-extra p+p{margin-top:8px!important}
+.dn-v4-benefit-actions{display:flex;gap:8px;flex-wrap:wrap}
+.dn-v4-benefit-actions>*{display:inline-flex;align-items:center;min-height:44px;border:1px solid #c9dbcd;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:700;background:white;color:#215d4b}
+.dn-v4-benefits--detail{margin:18px 0 22px}
+.dn-v4-benefits--detail .dn-v4-benefit-card{background:white}
+.dn-app :is(.dn-v4-benefits,.dn-v4-full) a:focus-visible,.dn-app :is(.dn-v4-benefits,.dn-v4-full) button:focus-visible{outline:3px solid #174fbb;outline-offset:3px}
+@media(max-width:1250px){.dn-header{gap:18px;padding-left:20px;padding-right:20px}.dn-v4-topnav button{padding-left:9px;padding-right:9px;font-size:13px}}
+@media(max-width:940px){.dn-v4-topnav{order:3;width:100%;justify-content:center;flex-wrap:wrap;border-top:1px solid #edf0ec}.dn-header{height:auto;min-height:72px;flex-wrap:wrap;gap:0;padding-top:10px}.dn-v4-topnav button{flex:1}.dn-switch{margin-left:auto}.dn-v4-participation-grid{grid-template-columns:1fr;padding:24px}.dn-v4-hero{padding:29px 28px}.dn-v4-subnav,.dn-v4-plan-disclaimer{margin-left:24px;margin-right:24px}.dn-v4-deep-content{padding:22px 24px 35px}}
+@media(max-width:600px){.dn-header{padding-left:12px;padding-right:12px;min-height:67px}.dn-v4-topnav{padding-top:7px}.dn-v4-topnav button{font-size:13px;padding:9px 6px}.dn-v4-full{border-radius:15px}.dn-v4-hero{padding:24px 18px;display:block}.dn-v4-hero h2{font-size:24px}.dn-v4-hero p{font-size:15px}.dn-v4-hero button{margin-top:17px}.dn-v4-subnav{margin:20px 12px 0}.dn-v4-subnav button{font-size:13px;padding:10px}.dn-v4-plan-disclaimer{margin:15px 15px 0;padding:13px}.dn-v4-deep-content{padding:18px 14px 28px}.dn-v4-participation-grid{padding:14px;gap:14px}.dn-v4-voice-main,.dn-v4-voice-aside{padding:18px}.dn-v4-benefit-card{padding:13px}.dn-v4-benefit-card dl{grid-template-columns:62px 1fr;font-size:13px}.dn-v4-benefit-head strong{font-size:15px}}
+
+.dn-v4-plan-disclaimer a{color:#215d4b;text-decoration:underline;font-weight:700}
+
+/* Keep the STEP 1-4 structure internal rather than displaying it as a user workflow. */
+.dn-v4-deep-content .journey-heading>small:first-child{display:none}

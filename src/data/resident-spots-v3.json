@@ -1,0 +1,614 @@
+[
+  {
+    "id": "park:47113-00079",
+    "name": "초곡근린공원",
+    "kind": "park",
+    "typeName": "근린공원",
+    "tag": "운동하고 산책하기",
+    "summary": "농구장·배드민턴장과 공공데이터상 화장실이 있는 근린공원",
+    "purpose": [
+      "전체",
+      "운동",
+      "산책"
+    ],
+    "address": "경상북도 포항시 북구 흥해읍 초곡리 1493",
+    "position": [
+      36.094011,
+      129.336888
+    ],
+    "photo": null,
+    "photoCredit": null,
+    "amenities": {
+      "운동시설": [
+        "농구장",
+        "배드민턴장",
+        "운동기구"
+      ],
+      "편의시설": [
+        "등의자",
+        "평의자",
+        "화장실"
+      ],
+      "기타시설": [
+        "인공폭포",
+        "자전거 보관대"
+      ]
+    },
+    "activity": "공식 데이터에 공원별 행사 정보는 포함돼 있지 않아요.",
+    "eligibility": "공원 운영·개방 상태는 현장 확인이 필요해요.",
+    "cost": "요금 정보 미확인",
+    "caution": "공원 정보에 수록된 시설이 실제 운영 중인지는 별도 확인이 필요해요.",
+    "basis": "포항시 도시공원 표준데이터 · 2026-05-12",
+    "sources": [
+      [
+        "전국도시공원정보표준데이터",
+        "https://www.data.go.kr/data/15012890/standard.do"
+      ]
+    ],
+    "dataLevel": "시설 목록 확인",
+    "phone": "054-270-5735",
+    "mapVerified": true
+  },
+  {
+    "id": "park:47113-00091",
+    "name": "흥해심골",
+    "kind": "park",
+    "typeName": "어린이공원",
+    "tag": "아이와 동네에서 놀기",
+    "summary": "놀이대와 휴게시설이 기록된 어린이공원",
+    "purpose": [
+      "전체",
+      "아이와",
+      "아이와"
+    ],
+    "address": "경상북도 포항시 북구 흥해읍 초곡리 1162",
+    "position": [
+      36.098149,
+      129.337056
+    ],
+    "photo": null,
+    "photoCredit": null,
+    "amenities": {
+      "놀이시설": [
+        "조합놀이대",
+        "흔들놀이"
+      ],
+      "편의시설": [
+        "파고라",
+        "등의자",
+        "평의자"
+      ],
+      "기타시설": [
+        "자전거 보관대"
+      ]
+    },
+    "activity": "공식 데이터에 공원별 행사 정보는 포함돼 있지 않아요.",
+    "eligibility": "공원 운영·개방 상태는 현장 확인이 필요해요.",
+    "cost": "요금 정보 미확인",
+    "caution": "공원 정보에 수록된 시설이 실제 운영 중인지는 별도 확인이 필요해요.",
+    "basis": "포항시 도시공원 표준데이터 · 2026-05-12",
+    "sources": [
+      [
+        "전국도시공원정보표준데이터",
+        "https://www.data.go.kr/data/15012890/standard.do"
+      ]
+    ],
+    "dataLevel": "시설 목록 확인",
+    "phone": "054-270-5735",
+    "mapVerified": true
+  },
+  {
+    "id": "park:47113-00089",
+    "name": "흥해새마을",
+    "kind": "park",
+    "typeName": "어린이공원",
+    "tag": "아이와 가볍게 놀기",
+    "summary": "숲속놀이집과 놀이대가 기록된 어린이공원",
+    "purpose": [
+      "전체",
+      "아이와",
+      "아이와"
+    ],
+    "address": "경상북도 포항시 북구 흥해읍 초곡리 1672",
+    "position": [
+      36.092397,
+      129.332249
+    ],
+    "photo": null,
+    "photoCredit": null,
+    "amenities": {
+      "운동시설": [
+        "운동기구"
+      ],
+      "놀이시설": [
+        "조합놀이대",
+        "숲속놀이집"
+      ],
+      "편의시설": [
+        "파고라",
+        "등의자",
+        "평의자"
+      ],
+      "기타시설": [
+        "자전거 보관대"
+      ]
+    },
+    "activity": "공식 데이터에 공원별 행사 정보는 포함돼 있지 않아요.",
+    "eligibility": "공원 운영·개방 상태는 현장 확인이 필요해요.",
+    "cost": "요금 정보 미확인",
+    "caution": "공원 정보에 수록된 시설이 실제 운영 중인지는 별도 확인이 필요해요.",
+    "basis": "포항시 도시공원 표준데이터 · 2026-05-12",
+    "sources": [
+      [
+        "전국도시공원정보표준데이터",
+        "https://www.data.go.kr/data/15012890/standard.do"
+      ]
+    ],
+    "dataLevel": "시설 목록 확인",
+    "phone": "054-270-5735",
+    "mapVerified": true
+  },
+  {
+    "id": "park:47113-00085",
+    "name": "흥해남산",
+    "kind": "park",
+    "typeName": "어린이공원",
+    "tag": "쉬고 가볍게 운동하기",
+    "summary": "운동기구와 놀이대, 휴게시설이 기록된 공원",
+    "purpose": [
+      "전체",
+      "산책",
+      "산책"
+    ],
+    "address": "경상북도 포항시 북구 흥해읍 남성리 327",
+    "position": [
+      36.106342,
+      129.345816
+    ],
+    "photo": null,
+    "photoCredit": null,
+    "amenities": {
+      "운동시설": [
+        "운동기구"
+      ],
+      "놀이시설": [
+        "조합놀이대"
+      ],
+      "편의시설": [
+        "파고라",
+        "등의자",
+        "평의자"
+      ]
+    },
+    "activity": "공식 데이터에 공원별 행사 정보는 포함돼 있지 않아요.",
+    "eligibility": "공원 운영·개방 상태는 현장 확인이 필요해요.",
+    "cost": "요금 정보 미확인",
+    "caution": "공원 정보에 수록된 시설이 실제 운영 중인지는 별도 확인이 필요해요.",
+    "basis": "포항시 도시공원 표준데이터 · 2026-05-12",
+    "sources": [
+      [
+        "전국도시공원정보표준데이터",
+        "https://www.data.go.kr/data/15012890/standard.do"
+      ]
+    ],
+    "dataLevel": "시설 목록 확인",
+    "phone": "054-270-5735",
+    "mapVerified": true
+  },
+  {
+    "id": "park:47113-00083",
+    "name": "융합9호 근린공원",
+    "kind": "park",
+    "typeName": "근린공원",
+    "tag": "운동시설 찾아보기",
+    "summary": "농구장·스케이트보드장·놀이대가 수록된 공원",
+    "purpose": [
+      "전체",
+      "운동",
+      "산책"
+    ],
+    "address": "경상북도 포항시 북구 흥해읍 대련리 1367",
+    "position": [
+      36.058121,
+      129.3123388
+    ],
+    "photo": null,
+    "photoCredit": null,
+    "amenities": {
+      "운동시설": [
+        "농구장",
+        "스케이트보드장",
+        "운동기구"
+      ],
+      "놀이시설": [
+        "조합놀이대"
+      ],
+      "편의시설": [
+        "파고라"
+      ]
+    },
+    "activity": "공식 데이터에 공원별 행사 정보는 포함돼 있지 않아요.",
+    "eligibility": "공원 운영·개방 상태는 현장 확인이 필요해요.",
+    "cost": "요금 정보 미확인",
+    "caution": "공원 정보에 수록된 시설이 실제 운영 중인지는 별도 확인이 필요해요.",
+    "basis": "포항시 도시공원 표준데이터 · 2026-05-12",
+    "sources": [
+      [
+        "전국도시공원정보표준데이터",
+        "https://www.data.go.kr/data/15012890/standard.do"
+      ]
+    ],
+    "dataLevel": "시설 목록 확인",
+    "phone": "054-270-5735",
+    "mapVerified": true
+  },
+  {
+    "id": "park:47113-00081",
+    "name": "중앙공원(향교)",
+    "kind": "park",
+    "typeName": "근린공원",
+    "tag": "동네에서 쉬어가기",
+    "summary": "운동기구와 음수대·의자가 수록된 근린공원",
+    "purpose": [
+      "전체",
+      "산책",
+      "산책"
+    ],
+    "address": "경상북도 포항시 북구 흥해읍 옥성리 129-6",
+    "position": [
+      36.109837,
+      129.343666
+    ],
+    "photo": null,
+    "photoCredit": null,
+    "amenities": {
+      "운동시설": [
+        "운동기구"
+      ],
+      "편의시설": [
+        "음수대",
+        "평의자",
+        "등의자"
+      ]
+    },
+    "activity": "공식 데이터에 공원별 행사 정보는 포함돼 있지 않아요.",
+    "eligibility": "공원 운영·개방 상태는 현장 확인이 필요해요.",
+    "cost": "요금 정보 미확인",
+    "caution": "공원 정보에 수록된 시설이 실제 운영 중인지는 별도 확인이 필요해요.",
+    "basis": "포항시 도시공원 표준데이터 · 2026-05-12",
+    "sources": [
+      [
+        "전국도시공원정보표준데이터",
+        "https://www.data.go.kr/data/15012890/standard.do"
+      ]
+    ],
+    "dataLevel": "시설 목록 확인",
+    "phone": "054-270-5735",
+    "mapVerified": true
+  },
+  {
+    "id": "park:47113-00080",
+    "name": "초곡1근린공원",
+    "kind": "park",
+    "typeName": "근린공원",
+    "tag": "가볍게 쉬어가기",
+    "summary": "운동기구와 파고라가 수록된 근린공원",
+    "purpose": [
+      "전체",
+      "산책",
+      "산책"
+    ],
+    "address": "경상북도 포항시 북구 흥해읍 초곡리 1756",
+    "position": [
+      36.099004,
+      129.331683
+    ],
+    "photo": null,
+    "photoCredit": null,
+    "amenities": {
+      "운동시설": [
+        "운동기구"
+      ],
+      "편의시설": [
+        "평의자",
+        "파고라"
+      ]
+    },
+    "activity": "공식 데이터에 공원별 행사 정보는 포함돼 있지 않아요.",
+    "eligibility": "공원 운영·개방 상태는 현장 확인이 필요해요.",
+    "cost": "요금 정보 미확인",
+    "caution": "공원 정보에 수록된 시설이 실제 운영 중인지는 별도 확인이 필요해요.",
+    "basis": "포항시 도시공원 표준데이터 · 2026-05-12",
+    "sources": [
+      [
+        "전국도시공원정보표준데이터",
+        "https://www.data.go.kr/data/15012890/standard.do"
+      ]
+    ],
+    "dataLevel": "시설 목록 확인",
+    "phone": "054-270-5735",
+    "mapVerified": true
+  },
+  {
+    "id": "spot:sabang",
+    "name": "사방기념공원",
+    "kind": "park",
+    "typeName": "사방기념·휴양공간",
+    "tag": "바다 전망과 숲길",
+    "summary": "사방사업의 역사 전시와 야외 산책을 함께 즐길 수 있는 공간이에요.",
+    "purpose": [
+      "전체",
+      "산책",
+      "전시"
+    ],
+    "address": "경상북도 포항시 북구 흥해읍 해안로 1801",
+    "position": null,
+    "photo": "/photos/sabang-stairs.webp",
+    "photoCredit": "ⓒ한국관광콘텐츠랩-김지호 · 2023.04 · 사진번호 B82GaC · 세부 촬영지 확인 필요",
+    "amenities": {
+      "공식 소개": [
+        "야외공원",
+        "사방기념관",
+        "전시 공간",
+        "산책로"
+      ]
+    },
+    "activity": "사방사업 관련 전시와 주변 산책을 함께 살펴볼 수 있어요.",
+    "eligibility": "공원과 전시관의 실제 운영 시간은 각각 방문 전 확인해 주세요.",
+    "cost": "시설별 이용요금은 공식 안내 확인",
+    "caution": "사진에는 계단 구간이 보여요. 전체 동선·무장애 우회로는 별도 확인이 필요해요.",
+    "basis": "포항시 공식 관광 안내 · 촬영 2023.04",
+    "sources": [
+      [
+        "포항시 사방기념공원 소개",
+        "https://pohang.go.kr/phtour/wmap/tourInformation/view.do?menu_idx=104&tour_info_idx=140"
+      ]
+    ],
+    "dataLevel": "공식 소개+실제 사진",
+    "phone": null,
+    "mapVerified": false
+  },
+  {
+    "id": "spot:doeum",
+    "name": "도음산 산림문화수련장",
+    "kind": "park",
+    "typeName": "산림문화·체험공간",
+    "tag": "아이와 숲체험",
+    "summary": "잔디광장, 데크로드, 유아숲체험원이 안내된 산림휴양공간이에요.",
+    "purpose": [
+      "전체",
+      "아이와",
+      "산책",
+      "체험"
+    ],
+    "address": "경상북도 포항시 북구 흥해읍 학천리 일원",
+    "position": null,
+    "photo": null,
+    "photoCredit": null,
+    "amenities": {
+      "포항시 공식 안내": [
+        "유아숲체험원",
+        "야외 물놀이장",
+        "데크로드",
+        "잔디광장"
+      ]
+    },
+    "activity": "유아숲체험 및 여름철 물놀이 시설이 소개되어 있어요.",
+    "eligibility": "체험 운영·예약대상·신청기간은 시기별로 확인이 필요해요.",
+    "cost": "세부 프로그램 요금 미확인",
+    "caution": "물놀이장은 계절 시설이에요. 현재 운영한다고 볼 수 없어요.",
+    "basis": "포항시 푸른도시 산림휴양시설 공식 안내",
+    "sources": [
+      [
+        "포항시 산림휴양시설",
+        "https://pohang.go.kr/dept/contents.do?mid=0602050000"
+      ]
+    ],
+    "dataLevel": "시설·체험 안내",
+    "phone": null,
+    "mapVerified": false
+  },
+  {
+    "id": "place:library",
+    "name": "포은흥해도서관",
+    "kind": "library",
+    "typeName": "음악 특성화 도서관",
+    "tag": "책과 음악·프로그램",
+    "summary": "도서관을 이용하고 음악 특성화 공간과 프로그램을 찾아볼 수 있어요.",
+    "purpose": [
+      "전체",
+      "생활시설",
+      "체험"
+    ],
+    "address": "경상북도 포항시 북구 흥해읍 흥해로81번길 46",
+    "position": [
+      36.1118304,
+      129.3428173
+    ],
+    "photo": "https://cdn.welfarehello.com/naver-blog/production/inpohang/2025-02/223746280547/inpohang_223746280547_6.jpg?f=webp&q=80&w=800",
+    "photoCredit": "포항시 공식 홍보사진(웰로 재게시), 2025년 2월 · 시연용 이미지 · 공개 사용 조건 별도 확인",
+    "amenities": {
+      "제공 서비스": [
+        "도서관",
+        "음악 특성화 공간",
+        "문화·독서 프로그램 안내"
+      ]
+    },
+    "activity": "음악 특성화 프로그램과 오디오룸 안내 기록이 있어요. 최신 모집 여부는 도서관 공지를 확인해 주세요.",
+    "eligibility": "프로그램마다 신청 대상·예약 방법이 달라요. 각 안내에서 확인하세요.",
+    "cost": "프로그램별 요금 확인 필요",
+    "caution": "2026년 10~11월 프로그램 정보는 지난 안내이며, 현재 모집중으로 표시하지 않아요.",
+    "basis": "포항시 개관 안내(2025.03) · 프로그램별 일정은 공식 공지 확인",
+    "sources": [
+      [
+        "포항시 도서관 개관 안내",
+        "https://pohang.go.kr/news/bbs/view.do?bbsType=235&idx=800396&mid=0101000000"
+      ],
+      [
+        "포항시 도서관 정보",
+        "https://www1.pohang.go.kr/portal/contents.do?mid=0311011000"
+      ],
+      [
+        "포항시 홍보 콘텐츠(사진)",
+        "https://www.welfarehello.com/community/hometownNews/e83b892e-11b8-449b-aa52-77776e12e5e5"
+      ]
+    ],
+    "dataLevel": "공식 시설 안내",
+    "phone": "054-270-4390",
+    "mapVerified": true
+  },
+  {
+    "id": "place:health",
+    "name": "북구보건소·포항트라우마센터",
+    "kind": "health",
+    "typeName": "보건·복지서비스",
+    "tag": "건강·상담 정보",
+    "summary": "건강관리와 보건 서비스를 확인할 수 있는 공공시설이에요.",
+    "purpose": [
+      "전체",
+      "생활시설",
+      "혜택"
+    ],
+    "address": "경상북도 포항시 북구 흥해읍 한동로 1",
+    "position": null,
+    "photo": null,
+    "photoCredit": null,
+    "amenities": {
+      "서비스 유형": [
+        "보건·건강관리",
+        "심리회복 지원 안내"
+      ]
+    },
+    "activity": "지원사업별 이용 대상과 신청 요건을 안내기관에서 확인할 수 있어요.",
+    "eligibility": "상담·검사·지원사업별 대상이 달라요. 공식 사업 안내를 확인하세요.",
+    "cost": "서비스별 요금·자격 확인 필요",
+    "caution": "모든 보건사업이 모든 주민에게 적용되는 것은 아니에요.",
+    "basis": "포항시 북구보건소 공식 안내",
+    "sources": [
+      [
+        "포항시 북구보건소",
+        "https://pohang.go.kr/health/contents.do?mid=0204050100"
+      ]
+    ],
+    "dataLevel": "공식 시설 안내",
+    "phone": "054-270-4114",
+    "mapVerified": false
+  },
+  {
+    "id": "place:office",
+    "name": "흥해읍 행정복지센터",
+    "kind": "public",
+    "typeName": "행정·민원서비스",
+    "tag": "생활 민원과 지원",
+    "summary": "지역 주민의 행정·민원 및 복지 관련 안내를 받는 곳이에요.",
+    "purpose": [
+      "전체",
+      "생활시설",
+      "혜택"
+    ],
+    "address": "경상북도 포항시 북구 흥해읍 동해대로 1511",
+    "position": null,
+    "photo": null,
+    "photoCredit": null,
+    "amenities": {
+      "제공 서비스": [
+        "행정·민원 안내",
+        "복지 지원·상담 안내"
+      ]
+    },
+    "activity": "해당 동네의 복지·지원 신청 내용을 기관 안내로 확인할 수 있어요.",
+    "eligibility": "지원사업마다 거주·연령·소득 등 기준이 다를 수 있어요.",
+    "cost": "서비스별 확인",
+    "caution": "특정 지원금의 수급 자격을 이 사이트에서 판정하지 않아요.",
+    "basis": "포항시 행정시설 안내 자료",
+    "sources": [
+      [
+        "포항시청",
+        "https://pohang.go.kr/portal/board/post/list.do?bcIdx=100&mid=0201010000"
+      ]
+    ],
+    "dataLevel": "공식 시설 안내",
+    "phone": null,
+    "mapVerified": false
+  },
+  {
+    "id": "place:market",
+    "name": "흥해시장 오일장",
+    "kind": "market",
+    "typeName": "전통시장·장보기",
+    "tag": "지역 장날",
+    "summary": "매월 2·7일로 끝나는 날짜에 열리는 정기 장날 정보를 살펴보세요.",
+    "purpose": [
+      "전체",
+      "생활시설",
+      "장보기"
+    ],
+    "address": "경상북도 포항시 북구 흥해읍 한동로 61-13",
+    "position": [
+      36.110619,
+      129.348288
+    ],
+    "photo": null,
+    "photoCredit": null,
+    "amenities": {
+      "이용 정보": [
+        "정기 장날: 매월 2·7·12·17·22·27일"
+      ]
+    },
+    "activity": "정기 장날 외 행사와 운영시간은 별도 확인이 필요해요.",
+    "eligibility": "일반 방문객의 장보기 장소이며 개별 점포 운영은 다를 수 있어요.",
+    "cost": "품목별 가격 상이",
+    "caution": "임시휴장 및 점포 운영 현황은 확인되지 않았어요.",
+    "basis": "한국관광공사 정기 장날 안내",
+    "sources": [
+      [
+        "한국관광공사 정기 장날",
+        "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=fd110ff7-239f-4239-b709-3562fa9de93c"
+      ]
+    ],
+    "dataLevel": "정기 장날 안내",
+    "phone": null,
+    "mapVerified": true
+  },
+  {
+    "id": "place:ainuri",
+    "name": "흥해아이누리플라자",
+    "kind": "public",
+    "typeName": "육아·돌봄시설",
+    "tag": "아이와 이용할 수 있는 공간",
+    "summary": "키즈카페, 장난감도서관, 보육 관련 시설이 조성된 주민 생활공간이에요.",
+    "purpose": [
+      "전체",
+      "아이와",
+      "생활시설",
+      "혜택",
+      "체험"
+    ],
+    "address": "경상북도 포항시 북구 흥해읍 흥해로81번길 46 일대 (포은흥해도서관 연계부지)",
+    "position": null,
+    "photo": null,
+    "photoCredit": null,
+    "amenities": {
+      "공식 개관 안내": [
+        "시립흥해어린이집",
+        "흥해아이누리 키즈카페",
+        "장난감도서관",
+        "24시간 365 보육실"
+      ]
+    },
+    "activity": "실제 어린이 놀이·돌봄 서비스를 이용할 수 있는지 시설별 운영 안내를 확인해 보세요.",
+    "eligibility": "키즈카페·장난감도서관·어린이집은 대상과 예약·이용조건이 서로 달라요. 공식 안내를 확인해 주세요.",
+    "cost": "서비스별 비용·신청조건 확인 필요",
+    "caution": "2025년 개관 관련 시설 구성이 확인됐지만 지금 운영하는 프로그램·빈 자리·예약 가능 여부는 별도 확인이 필요해요.",
+    "basis": "포항시 개관 안내 · 2025.03",
+    "sources": [
+      [
+        "포항시 개관 안내",
+        "https://pohang.go.kr/news/bbs/view.do?bbsType=235&idx=800396&mid=0101000000"
+      ]
+    ],
+    "dataLevel": "개관·시설 구성 확인",
+    "phone": null,
+    "mapVerified": false
+  }
+]
