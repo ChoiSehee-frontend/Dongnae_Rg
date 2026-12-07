@@ -15,3 +15,13 @@
 @media(prefers-reduced-motion:reduce){.dn-app *{scroll-behavior:auto!important;transition:none!important}}
 
 .dn-cluster-pick{background:#f4f8f6;border:1px solid #d8e7df;border-radius:13px;padding:14px;margin-bottom:15px}.dn-cluster-pick strong{font-size:14px}.dn-cluster-pick p{font-size:12px;color:#71857a;margin:5px 0}.dn-cluster-pick button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:white;border:1px solid #e2ebe4;border-radius:8px;padding:10px;margin-top:6px;min-height:44px;text-align:left;font-size:13px;font-weight:700}.dn-followups{background:#f5f6fa;border:1px solid #e3e6ef;border-radius:11px;padding:14px;margin-top:21px}.dn-followups h3{font-size:14px;margin-bottom:7px!important;color:#645a80}.dn-followups p{font-size:12px;line-height:1.7;color:#7b7688}.dn-app .dn-map-controls button{min-width:44px;min-height:44px}.dn-app .dn-text-back{min-height:44px}
+
+/* V5.5.2: consistent map marker language and an explicit unverified coordinate style. */
+.dn-marker--health{background:#2a697a!important;color:white!important}
+.dn-marker--library{background:#5267a1!important;color:white!important}
+.dn-marker--market{background:#ad7137!important;color:white!important}
+.dn-marker--provisional{background:#fff!important;border:2px dashed #225d4b!important;color:#225d4b!important;box-shadow:0 1px 7px #1d302c4a!important}
+.dn-marker--address{border:2px solid #fff;box-shadow:0 0 0 1px #6a9c84,0 1px 7px #1d302c44}
+.dn-dot--provisional{background:#fff!important;border:2px dashed #225d4b!important}
+.dn-v552-linked-badges{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 5px}
+.dn-v552-linked-badges small{display:inline-block;background:#edf4ee;border:1px solid #c3d9c9;color:#2e6650;border-radius:5px;padding:2px 5px;font-size:10px;font-weight:650}

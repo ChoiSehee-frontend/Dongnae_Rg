@@ -17,10 +17,13 @@
       "source_urls": "https://www.data.go.kr/data/15012890/standard.do",
       "checked_at": "2026-05-12",
       "source_ids": "V4:park:47113-00079",
-      "geo_quality": "기존 V4 좌표(원문 추가 검증 필요)",
+      "geo_quality": "전국도시공원정보표준데이터 등록 좌표 · 실제 출입구는 아님",
       "publish_status": "기본 게시 가능(실시간 이용정보 제외)",
       "notes": "공원 정보에 수록된 시설이 실제 운영 중인지는 별도 확인이 필요해요.",
-      "map_pin_status": "previous_data_unverified"
+      "map_pin_status": "public_dataset_point",
+      "coordinate_source_url": "https://www.data.go.kr/data/15012890/standard.do",
+      "coordinate_checked_at": "2026-12-07",
+      "coordinate_basis": "관리번호 47113-00079 / 2026-05-12 자료"
     },
     {
       "place_id": "park:47113-00091",
@@ -39,10 +42,13 @@
       "source_urls": "https://www.data.go.kr/data/15012890/standard.do",
       "checked_at": "2026-05-12",
       "source_ids": "V4:park:47113-00091",
-      "geo_quality": "기존 V4 좌표(원문 추가 검증 필요)",
+      "geo_quality": "전국도시공원정보표준데이터 등록 좌표 · 실제 출입구는 아님",
       "publish_status": "기본 게시 가능(실시간 이용정보 제외)",
       "notes": "공원 정보에 수록된 시설이 실제 운영 중인지는 별도 확인이 필요해요.",
-      "map_pin_status": "previous_data_unverified"
+      "map_pin_status": "public_dataset_point",
+      "coordinate_source_url": "https://www.data.go.kr/data/15012890/standard.do",
+      "coordinate_checked_at": "2026-12-07",
+      "coordinate_basis": "관리번호 47113-00091 / 2026-05-12 자료"
     },
     {
       "place_id": "park:47113-00089",
@@ -61,10 +67,13 @@
       "source_urls": "https://www.data.go.kr/data/15012890/standard.do",
       "checked_at": "2026-05-12",
       "source_ids": "V4:park:47113-00089",
-      "geo_quality": "기존 V4 좌표(원문 추가 검증 필요)",
+      "geo_quality": "전국도시공원정보표준데이터 등록 좌표 · 실제 출입구는 아님",
       "publish_status": "기본 게시 가능(실시간 이용정보 제외)",
       "notes": "공원 정보에 수록된 시설이 실제 운영 중인지는 별도 확인이 필요해요.",
-      "map_pin_status": "previous_data_unverified"
+      "map_pin_status": "public_dataset_point",
+      "coordinate_source_url": "https://www.data.go.kr/data/15012890/standard.do",
+      "coordinate_checked_at": "2026-12-07",
+      "coordinate_basis": "관리번호 47113-00089 / 2026-05-12 자료"
     },
     {
       "place_id": "park:47113-00085",
@@ -83,10 +92,13 @@
       "source_urls": "https://www.data.go.kr/data/15012890/standard.do",
       "checked_at": "2026-05-12",
       "source_ids": "V4:park:47113-00085",
-      "geo_quality": "기존 V4 좌표(원문 추가 검증 필요)",
+      "geo_quality": "전국도시공원정보표준데이터 등록 좌표 · 실제 출입구는 아님",
       "publish_status": "기본 게시 가능(실시간 이용정보 제외)",
       "notes": "공원 정보에 수록된 시설이 실제 운영 중인지는 별도 확인이 필요해요.",
-      "map_pin_status": "previous_data_unverified"
+      "map_pin_status": "public_dataset_point",
+      "coordinate_source_url": "https://www.data.go.kr/data/15012890/standard.do",
+      "coordinate_checked_at": "2026-12-07",
+      "coordinate_basis": "관리번호 47113-00085 / 2026-05-12 자료"
     },
     {
       "place_id": "park:47113-00083",
@@ -105,10 +117,13 @@
       "source_urls": "https://www.data.go.kr/data/15012890/standard.do",
       "checked_at": "2026-05-12",
       "source_ids": "V4:park:47113-00083",
-      "geo_quality": "기존 V4 좌표(원문 추가 검증 필요)",
+      "geo_quality": "전국도시공원정보표준데이터 등록 좌표 · 실제 출입구는 아님",
       "publish_status": "기본 게시 가능(실시간 이용정보 제외)",
       "notes": "공원 정보에 수록된 시설이 실제 운영 중인지는 별도 확인이 필요해요.",
-      "map_pin_status": "previous_data_unverified"
+      "map_pin_status": "public_dataset_point",
+      "coordinate_source_url": "https://www.data.go.kr/data/15012890/standard.do",
+      "coordinate_checked_at": "2026-12-07",
+      "coordinate_basis": "관리번호 47113-00083 / 2026-05-12 자료"
     },
     {
       "place_id": "park:47113-00081",
@@ -127,10 +142,13 @@
       "source_urls": "https://www.data.go.kr/data/15012890/standard.do",
       "checked_at": "2026-05-12",
       "source_ids": "V4:park:47113-00081",
-      "geo_quality": "기존 V4 좌표(원문 추가 검증 필요)",
+      "geo_quality": "전국도시공원정보표준데이터 등록 좌표 · 실제 출입구는 아님",
       "publish_status": "기본 게시 가능(실시간 이용정보 제외)",
       "notes": "공원 정보에 수록된 시설이 실제 운영 중인지는 별도 확인이 필요해요.",
-      "map_pin_status": "previous_data_unverified"
+      "map_pin_status": "public_dataset_point",
+      "coordinate_source_url": "https://www.data.go.kr/data/15012890/standard.do",
+      "coordinate_checked_at": "2026-12-07",
+      "coordinate_basis": "관리번호 47113-00081 / 2026-05-12 자료"
     },
     {
       "place_id": "park:47113-00080",
@@ -149,10 +167,13 @@
       "source_urls": "https://www.data.go.kr/data/15012890/standard.do",
       "checked_at": "2026-05-12",
       "source_ids": "V4:park:47113-00080",
-      "geo_quality": "기존 V4 좌표(원문 추가 검증 필요)",
+      "geo_quality": "전국도시공원정보표준데이터 등록 좌표 · 실제 출입구는 아님",
       "publish_status": "기본 게시 가능(실시간 이용정보 제외)",
       "notes": "공원 정보에 수록된 시설이 실제 운영 중인지는 별도 확인이 필요해요.",
-      "map_pin_status": "previous_data_unverified"
+      "map_pin_status": "public_dataset_point",
+      "coordinate_source_url": "https://www.data.go.kr/data/15012890/standard.do",
+      "coordinate_checked_at": "2026-12-07",
+      "coordinate_basis": "관리번호 47113-00080 / 2026-05-12 자료"
     },
     {
       "place_id": "spot:sabang",
@@ -160,8 +181,8 @@
       "category": "park",
       "scope": "흥해읍",
       "address": "경상북도 포항시 북구 흥해읍 해안로 1801",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 36.1647312,
+      "longitude": 129.3956829,
       "services": "사방사업의 역사 전시와 야외 산책을 함께 즐길 수 있는 공간이에요.",
       "target_users": "공원과 전시관의 실제 운영 시간은 각각 방문 전 확인해 주세요.",
       "hours": "",
@@ -171,10 +192,13 @@
       "source_urls": "https://pohang.go.kr/phtour/wmap/tourInformation/view.do?menu_idx=104&tour_info_idx=140",
       "checked_at": "",
       "source_ids": "V4:spot:sabang",
-      "geo_quality": "좌표 미확인",
+      "geo_quality": "주소 대표점 · 해당 시설 출입구/내부 상세 위치는 별도 확인",
       "publish_status": "조건부 게시",
       "notes": "사진에는 계단 구간이 보여요. 전체 동선·무장애 우회로는 별도 확인이 필요해요.",
-      "map_pin_status": "not_located"
+      "map_pin_status": "address_reference",
+      "coordinate_source_url": "https://findby.co.kr/details/37530-471133304045-st-652c1041f27008be2c61ee78",
+      "coordinate_checked_at": "2026-12-07",
+      "coordinate_basis": "사방기념관 해안로 1801(사방기념공원 내 안내시설)"
     },
     {
       "place_id": "spot:doeum",
@@ -193,7 +217,7 @@
       "source_urls": "https://pohang.go.kr/dept/contents.do?mid=0602050000",
       "checked_at": "",
       "source_ids": "V4:spot:doeum",
-      "geo_quality": "좌표 미확인",
+      "geo_quality": "수치 좌표 미확보 · 주소를 지도 서비스에서 다시 확인",
       "publish_status": "조건부 게시",
       "notes": "물놀이장은 계절 시설이에요. 현재 운영한다고 볼 수 없어요.",
       "map_pin_status": "not_located"
@@ -215,7 +239,7 @@
       "source_urls": "https://pohang.go.kr/news/bbs/view.do?bbsType=235&idx=800396&mid=0101000000 | https://www1.pohang.go.kr/portal/contents.do?mid=0311011000 | https://www.welfarehello.com/community/hometownNews/e83b892e-11b8-449b-aa52-77776e12e5e5",
       "checked_at": "2026-12-04",
       "source_ids": "V4:place:library",
-      "geo_quality": "기존 V4 좌표(원문 추가 검증 필요)",
+      "geo_quality": "이전 V4의 참고 좌표 · 원천 위치 추가 검증 필요",
       "publish_status": "기본 게시 가능(실시간 이용정보 제외)",
       "notes": "2026년 10~11월 프로그램 정보는 지난 안내이며, 현재 모집중으로 표시하지 않아요.",
       "map_pin_status": "previous_data_unverified"
@@ -237,7 +261,7 @@
       "source_urls": "https://pohang.go.kr/health/contents.do?mid=0204050100 | https://mayor.pohang.go.kr/health/contents.do?mid=0602000000 | https://pohang.go.kr/health/contents.do?mid=0204050100 | https://pohang.go.kr/health/contents.do?mid=0102020000 | https://council.pohang.go.kr/mnts/cnts/mnt/mntsViewer.php?schSn=6047 | https://www.openstreetmap.org/way/1529306832 | https://mayor.pohang.go.kr/health/contents.do?mid=0602000000",
       "checked_at": "2026-12-06",
       "source_ids": "V4:place:health;Batch02:F03",
-      "geo_quality": "Work08: OSM 건물 객체 이름·주소 대조, bbox 대표점(출입구 아님)",
+      "geo_quality": "OSM 건물 대표점 · 실제 출입구 위치는 아님",
       "publish_status": "시설 이전·운영 정보 확인(진료별 이용조건은 별도 확인)",
       "notes": "4차 교차 확인: 공식 연혁상 2025-03-31 흥해 신청사로 이전, 시의회 2026-07-21 설명상 2025년 4월 본격 운영. 3차 자료의 2025-12 공사완료 기록은 건물·사업범위 차이 확인 전 비노출. 진료별 시간과 방문 조건 별도 확인. 8차 주소/OSM 건물 객체 대조로 위치만 새로 확인; 출입구·측량 좌표는 아님.",
       "map_pin_status": "building_centroid"
@@ -248,8 +272,8 @@
       "category": "public",
       "scope": "흥해읍",
       "address": "경상북도 포항시 북구 흥해읍 동해대로 1511",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 36.107199,
+      "longitude": 129.3416629,
       "services": "지역 주민의 행정·민원 및 복지 관련 안내를 받는 곳이에요.; 무인민원발급기(별도 서비스)",
       "target_users": "지원사업마다 거주·연령·소득 등 기준이 다를 수 있어요.",
       "hours": "무인민원발급기 24시간 (행정복지센터 창구 운영시간과 다름)",
@@ -259,10 +283,13 @@
       "source_urls": "https://pohang.go.kr/portal/board/post/list.do?bcIdx=100&mid=0201010000 | https://pohang.go.kr/gu/contents.do?mid=0306000000 | https://www1.pohang.go.kr/portal/contents.do?mid=0401010500",
       "checked_at": "2026-12-05",
       "source_ids": "V4:place:office;Batch02:C02",
-      "geo_quality": "좌표 미확인",
+      "geo_quality": "주소 대표점 · 해당 시설 출입구/내부 상세 위치는 별도 확인",
       "publish_status": "조건부 게시",
       "notes": "무인발급기 24시간은 창구 운영시간이 아님; 현장 점검·장애 가능.",
-      "map_pin_status": "not_located"
+      "map_pin_status": "address_reference",
+      "coordinate_source_url": "https://ko.findby.co.kr/details/37544-471132000023-st-652c1042f27008be2c61f0a6",
+      "coordinate_checked_at": "2026-12-07",
+      "coordinate_basis": "흥해읍사무소 동해대로 1511"
     },
     {
       "place_id": "place:market",
@@ -281,7 +308,7 @@
       "source_urls": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=fd110ff7-239f-4239-b709-3562fa9de93c",
       "checked_at": "2026-12-04",
       "source_ids": "V4:place:market",
-      "geo_quality": "기존 V4 좌표(원문 추가 검증 필요)",
+      "geo_quality": "이전 V4의 참고 좌표 · 원천 위치 추가 검증 필요",
       "publish_status": "기본 게시 가능(실시간 이용정보 제외)",
       "notes": "임시휴장 및 점포 운영 현황은 확인되지 않았어요.",
       "map_pin_status": "previous_data_unverified"
@@ -303,7 +330,7 @@
       "source_urls": "https://pohang.go.kr/news/bbs/view.do?bbsType=235&idx=800396&mid=0101000000 | https://www.phcare.or.kr/text/s3_2_2_4.php | https://www.phcare.or.kr/text/s3_1_4_5.php | https://www.phcare.or.kr/text/s3_2_2_1.php | https://www.phcare.or.kr/text/s3_1_4_1.php",
       "checked_at": "2026-12-05",
       "source_ids": "V4:place:ainuri",
-      "geo_quality": "지도용 조건부 사용: OSM/Nominatim 건물 대표점(출입구·공식 측량좌표 아님)",
+      "geo_quality": "OSM 건물 대표점 · 실제 출입구 위치는 아님",
       "publish_status": "주소·운영정보 확인(회차별 잔여석·장난감 예약 별도 확인)",
       "notes": "4차 검증: 흥해점 지점별 공식 안내 기준 주소와 운영·예약방법 확인. 센터 하단 본부주소(흥해로 73-7)와 혼동 금지. 실시간 잔여석·장난감별 사전 예약 여부 미확인. 위치 좌표 미확인. | 좌표는 건물 객체 대표점입니다. 실제 방문 동선·출입구 위치와 다를 수 있어요.",
       "map_pin_status": "building_centroid"
@@ -314,8 +341,8 @@
       "category": "복합생활·체육·문화시설(수영장·체육관·헬스장·작은도서관)",
       "scope": "흥해읍",
       "address": "경상북도 포항시 북구 흥해읍 중성로 52",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 36.1086038,
+      "longitude": 129.3492139,
       "services": "수영장·체육관·헬스장 외에도 3층 작은도서관에서 도서를 1인 3권, 14일간 빌릴 수 있어요(도서관 별도 회원등록).",
       "target_users": "일반 주민; 종목별 이용조건과 강습 정원은 해당 공고 확인",
       "hours": "월~금 수영장 05:50~20:50, 헬스장 등 09:00~21:50; 토·공휴일 수영장 09:00~17:30, 체육관 09:00~17:50; 일요일 대관운영. 작은도서관 월~토 09:00~17:50(통합센터 공식 안내)",
@@ -325,10 +352,13 @@
       "source_urls": "https://www.phsisul.org/sisul_32/sub/info_1.do | https://www.phsisul.org/sisul_32/sub/info_6.do | https://www.phsisul.org/sisul_32/sub/info_11.do | https://www.phsisul.org/sisul_32/sub/facility_2.do | https://pohang.go.kr/dept/contents.do?mid=0302020500 | https://www.phsisul.org/sisul_32/sub/info_11.do",
       "checked_at": "2026-12-05",
       "source_ids": "Batch02:F01",
-      "geo_quality": "공식 좌표 미확인",
+      "geo_quality": "주소 대표점 · 해당 시설 출입구/내부 상세 위치는 별도 확인",
       "publish_status": "운영 정보 확인(특별재생사업 연결은 검증 필요·좌표 미확인)",
       "notes": "운영기관이 수영장·체육관·작은도서관 등 운영을 안내. 공식시설 페이지의 준공일 2023-01-31. 특별재생사업 계획과 명칭·기능이 유사하나 동일 사업시설이라는 명시적 연결 문서 미확보. 좌표 미확인. 8차 검증에서도 건물·진입부 좌표 미확정; 지도 마커 미노출.",
-      "map_pin_status": "not_located"
+      "map_pin_status": "address_reference",
+      "coordinate_source_url": "https://findby.co.kr/details/37548-471133304035-st-652c103af27008be2c61d62b",
+      "coordinate_checked_at": "2026-12-07",
+      "coordinate_basis": "흥해복합커뮤니티센터 중성로 52"
     },
     {
       "place_id": "facility:F02",
@@ -347,7 +377,7 @@
       "source_urls": "https://www.gbelib.kr/yi/html.do?menu_idx=90",
       "checked_at": "2026-12-05",
       "source_ids": "Batch02:F02",
-      "geo_quality": "지도용 조건부 사용: OSM/Nominatim 건물 대표점(출입구·공식 측량좌표 아님)",
+      "geo_quality": "OSM 건물 대표점 · 실제 출입구 위치는 아님",
       "publish_status": "조건부 게시(지도 좌표 미확인)",
       "notes": "공휴일·임시휴관은 별도 공지에 따라 달라질 수 있음. 좌표는 공식 페이지에서 위경도 확인 불가. | 좌표는 건물 객체 대표점입니다. 실제 방문 동선·출입구 위치와 다를 수 있어요.",
       "map_pin_status": "building_centroid"
@@ -358,8 +388,8 @@
       "category": "보건진료소",
       "scope": "흥해읍",
       "address": "경상북도 포항시 북구 흥해읍 죽천길185번길 33",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 36.0978414,
+      "longitude": 129.4269921,
       "services": "지역 보건진료 기능(진료 항목·약품·방문 가능 시간은 진료소에 문의)",
       "target_users": "우목·죽천 등 인근 주민 및 이용자; 이용 자격·서비스 범위는 문의 필요",
       "hours": "공식 의료기관 목록에서 운영시간 확인 불가",
@@ -369,10 +399,13 @@
       "source_urls": "https://pohang.go.kr/health/contents.do?mid=0204050100",
       "checked_at": "2026-12-05",
       "source_ids": "Batch02:F04",
-      "geo_quality": "공식 좌표 미확인",
+      "geo_quality": "주소 대표점 · 해당 시설 출입구/내부 상세 위치는 별도 확인",
       "publish_status": "조건부 게시(지도 좌표 미확인)",
       "notes": "포항시 의료기관 목록에 기관명·주소·전화번호가 등재됨. 현재 운영시간·제공 진료는 해당 페이지에서 확인되지 않아 운영 중이라고 단정하지 않음. 좌표 미확인.",
-      "map_pin_status": "not_located"
+      "map_pin_status": "address_reference",
+      "coordinate_source_url": "https://findby.co.kr/details/37556-471134712622-st-652c1046f27008be2c61fce7",
+      "coordinate_checked_at": "2026-12-07",
+      "coordinate_basis": "우목보건진료소 죽천길185번길 33"
     },
     {
       "place_id": "facility:F05",
@@ -380,8 +413,8 @@
       "category": "공공체육시설",
       "scope": "흥해읍",
       "address": "경상북도 포항시 북구 흥해읍 동해대로 1513",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 36.1072511,
+      "longitude": 129.3407314,
       "services": "배드민턴·탁구·농구·족구 등 체육관 자유이용 및 월자유회원 배드민턴; 대관일에는 이용 제한 가능",
       "target_users": "일반 주민; 어린이는 보호자 동반",
       "hours": "월~토 주간 09:00~18:00 자유이용; 평일 저녁 18:00~21:50은 요일별 배드민턴·탁구 또는 족구·농구 운영. 일요일·설·추석연휴 휴무",
@@ -391,10 +424,13 @@
       "source_urls": "https://www.phsisul.org/sisul_4/sub/info_1.do | https://www.phsisul.org/sisul_4/sub/info_3.do",
       "checked_at": "2026-12-05",
       "source_ids": "Batch02:F05",
-      "geo_quality": "공식 좌표 미확인",
+      "geo_quality": "주소 대표점 · 해당 시설 출입구/내부 상세 위치는 별도 확인",
       "publish_status": "조건부 게시(지도 좌표 미확인)",
       "notes": "실제 이용 가능 코트는 시간대·대관에 따라 달라짐. 감면율은 대상·종목별 조건 확인 필요. 좌표 미확인. 8차 검증에서도 건물·진입부 좌표 미확정; 지도 마커 미노출.",
-      "map_pin_status": "not_located"
+      "map_pin_status": "address_reference",
+      "coordinate_source_url": "https://findby.co.kr/details/37544-471132000023-st-652c1042f27008be2c61f0a8",
+      "coordinate_checked_at": "2026-12-07",
+      "coordinate_basis": "흥해실내체육관 동해대로 1513"
     },
     {
       "place_id": "facility:F06",
@@ -402,8 +438,8 @@
       "category": "지역문화·역사박물관",
       "scope": "흥해읍",
       "address": "경상북도 포항시 북구 흥해읍 한동로 51(성내리)",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 36.1108296,
+      "longitude": 129.3472429,
       "services": "향토풍습·민속유물 전시와 지역 역사 학습 공간(민속자료 소장·전시)",
       "target_users": "일반 관람객",
       "hours": "화~일 09:00~18:00; 월요일, 1월 1일, 설·추석 연휴, 공휴일 다음 날 휴관",
@@ -413,10 +449,13 @@
       "source_urls": "https://pohang.go.kr/phtour/wmap/tourInformation/view.do?tour_info_idx=510",
       "checked_at": "2026-12-05",
       "source_ids": "Batch02:F06",
-      "geo_quality": "공식 좌표 미확인",
+      "geo_quality": "주소 대표점 · 해당 시설 출입구/내부 상세 위치는 별도 확인",
       "publish_status": "조건부 게시(지도 좌표 미확인)",
       "notes": "운영시간·주소·전화는 포항시 공식 관광 안내에서 확인. 요금 및 단체 예약 여부는 별도 확인 필요. 좌표 미확인.",
-      "map_pin_status": "not_located"
+      "map_pin_status": "address_reference",
+      "coordinate_source_url": "https://findby.co.kr/details/37538-471133304044-st-652c103ff27008be2c61e8c5",
+      "coordinate_checked_at": "2026-12-07",
+      "coordinate_basis": "영일민속박물관 한동로 51"
     },
     {
       "place_id": "facility:F07",
@@ -435,7 +474,7 @@
       "source_urls": "https://pohang.go.kr/dept/contents.do?mid=0102290000 | https://pohang.go.kr/dept/contents.do?mid=0101020000",
       "checked_at": "2026-12-05",
       "source_ids": "Batch02:F07",
-      "geo_quality": "공식 좌표 미확인",
+      "geo_quality": "수치 좌표 미확보 · 주소를 지도 서비스에서 다시 확인",
       "publish_status": "조건부 게시(지도 좌표 미확인)",
       "notes": "시설 현황 페이지의 재가노인복지 표는 2022-09 기준으로 표시되나, 노인일자리 수행기관 페이지에도 기관이 등재됨. 현재 구체적 서비스·운영시간은 확인되지 않음. 좌표 미확인.",
       "map_pin_status": "not_located"
@@ -457,7 +496,7 @@
       "source_urls": "https://bis.pohang.go.kr/dept/contents.do?mid=0504050100 | https://mbis.pohang.go.kr/dept/liveParking/list.do?mid=0504050300",
       "checked_at": "2026-12-05",
       "source_ids": "Batch02:C01",
-      "geo_quality": "공식 좌표 미확인",
+      "geo_quality": "수치 좌표 미확보 · 주소를 지도 서비스에서 다시 확인",
       "publish_status": "조건부 게시(지도 좌표 미확인)",
       "notes": "공식 주차 안내에는 주소·면수·운영시간이 있고, 실시간 목록은 갱신 시각에 따라 잔여면이 달라짐. 요금은 별도 확인 필요. 위경도 미확인. 8차 검증에서도 건물·진입부 좌표 미확정; 지도 마커 미노출.",
       "map_pin_status": "not_located"
@@ -468,8 +507,8 @@
       "category": "생활편의·무인민원발급",
       "scope": "흥해읍",
       "address": "경상북도 포항시 북구 흥해읍 한동로 52(복지회관 1층 로비)",
-      "latitude": null,
-      "longitude": null,
+      "latitude": 36.1101356,
+      "longitude": 129.3470198,
       "services": "각종 민원서류 무인 발급(발급 가능한 서류·수수료는 기기별 정부 안내 확인)",
       "target_users": "민원서류 발급이 필요한 주민·방문자",
       "hours": "09:00~18:00(포항시 북구청 공식 설치 현황)",
@@ -479,10 +518,13 @@
       "source_urls": "https://pohang.go.kr/gu/contents.do?mid=0306000000",
       "checked_at": "2026-12-05",
       "source_ids": "Batch02:C03",
-      "geo_quality": "공식 좌표 미확인",
+      "geo_quality": "주소 대표점 · 해당 시설 출입구/내부 상세 위치는 별도 확인",
       "publish_status": "조건부 게시(지도 좌표 미확인)",
       "notes": "운영시간·위치만 공식 표에서 확인. 발급 종류·수수료와 장애 시 연락처는 표에 없음. 좌표 미확인.",
-      "map_pin_status": "not_located"
+      "map_pin_status": "address_reference",
+      "coordinate_source_url": "https://findby.co.kr/details/37543-471133304044-st-652c103ff27008be2c61e8ca",
+      "coordinate_checked_at": "2026-12-07",
+      "coordinate_basis": "흥해종합복지문화센터 한동로 52(무인민원기 정확한 설치 위치는 미확인)"
     },
     {
       "place_id": "facility:chungchun",
@@ -501,7 +543,7 @@
       "source_urls": "https://pohang.go.kr/economy/contents.do?mid=0105030000",
       "checked_at": "2026-12-06",
       "source_ids": "Work07",
-      "geo_quality": "좌표 미검증",
+      "geo_quality": "수치 좌표 미확보 · 주소를 지도 서비스에서 다시 확인",
       "publish_status": "공식 서비스 안내 기반 조건부 게시",
       "notes": "공간 이용·예약 가능 여부 별도 확인. 시설 실제 주소는 운영기관 안내 기반, 지도 좌표 미검증.",
       "map_pin_status": "not_located"
@@ -523,7 +565,7 @@
       "source_urls": "https://pohang.go.kr/economy/contents.do?mid=0105030000",
       "checked_at": "2026-12-06",
       "source_ids": "Work07",
-      "geo_quality": "좌표 미검증",
+      "geo_quality": "수치 좌표 미확보 · 주소를 지도 서비스에서 다시 확인",
       "publish_status": "공식 서비스 안내 기반 조건부 게시",
       "notes": "동일 프로그램/시설 존재가 현재 모집·예약 가능을 뜻하지 않음; 시설 좌표 미검증.",
       "map_pin_status": "not_located"
@@ -545,7 +587,7 @@
       "source_urls": "https://phsisul.org/sisul_13/sub/info_7.do",
       "checked_at": "2026-12-06",
       "source_ids": "Work07",
-      "geo_quality": "좌표 미검증",
+      "geo_quality": "수치 좌표 미확보 · 주소를 지도 서비스에서 다시 확인",
       "publish_status": "공식 서비스 안내 기반 조건부 게시",
       "notes": "시설별 요금·감면 규정이며 포항시 전체 체육시설에 적용되는 규칙은 아님; 주소·좌표 미검증.",
       "map_pin_status": "not_located"

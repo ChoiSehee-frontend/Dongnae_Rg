@@ -70,3 +70,18 @@
 .dn-v551-experience p{font-size:12px;line-height:1.7;margin:7px 0;color:#304f3c}
 .dn-v551-experience b{font-weight:700}
 .dn-v551-experience small{display:block;color:#607b69;font-size:11px;line-height:1.6}
+
+/* V5.5.2 — All location markers consume the same V5 directory as the list. */
+.dn-v5-verified{align-items:stretch}
+.dn-v5-verified .dn-v5-smallmap{height:350px;min-height:300px}
+.dn-v5-pin-shell{background:none!important;border:0!important}
+.dn-v5-pin{display:grid;place-items:center;width:36px;height:36px;border-radius:13px 13px 13px 3px;background:#225d4b;border:2px solid #fff;box-shadow:0 2px 9px #16291d52;color:#fff;font-size:18px;font-weight:850}
+.dn-v5-pin--address{background:#357761}
+.dn-v5-pin--legacy{background:#fff;color:#245d48;border:2px dashed #245d48;box-shadow:0 1px 6px #16291d3b}
+.dn-v5-pin.active{background:#604ba2;color:white;border:3px solid #fff;box-shadow:0 0 0 3px #604ba2,0 3px 12px #2c173e77}
+.dn-v5-mapkey{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;font-size:12px;color:#42584a}
+.dn-v5-mapkey span{display:flex;gap:7px;align-items:center}
+.dn-v5-mapkey-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#245d48;border:2px solid #e7f2ea}
+.dn-v5-mapkey-dot.is-old{background:#fff;border:2px dashed #245d48}
+.dn-v5-unmapped{font-size:12px;color:#586d5d;line-height:1.6}
+@media(max-width:580px){.dn-v5-verified .dn-v5-smallmap{height:300px}}

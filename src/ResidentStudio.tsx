@@ -11,14 +11,39 @@ import {ResidentDeepDive,ResidentParticipation,ResidentBenefitCards} from './Res
 import './resident-v4.css'
 import {ResidentV5Views,ResidentV5PlaceExtra} from './ResidentV5Views'
 import v5Data from './data/v5_data.json'
+import { mapPinAvailable, mapPinLabel, mapPinTone, mapSearchUrl } from './mapLocations'
 
 type Theme = 'now' | 'future'
 type Purpose = 'all'|'walk'|'kids'|'experience'|'services'|'benefits'
 type Spot = { id:string; name:string; kind:'park'|'library'|'public'|'health'|'market';typeName:string;tag:string;summary:string; purpose:string[]; address:string;position:[number,number]|null;photo:string|null;photoCredit:string|null;amenities:Record<string,string[]>;activity:string;eligibility:string;cost:string;caution:string;basis:string;sources:[string,string][];dataLevel:string;phone:string|null;mapVerified:boolean }
 type District = {id:string;name:string;place:string;planArea:number;planPeriod:string;theme:string;summary:string;notice?:{date:string;number:string;title:string;url:string}}
-type DataItem={id:string;name:string;position:[number,number]|null;kind:string}
+type DataItem={id:string;name:string;position:[number,number]|null;kind:string;quality?:string}
 type Props={ town:{id:string;name:string;gu:string};boundary:Feature<MultiPolygon>;attribution:ReactNode }
-const spots=rawSpots as unknown as Spot[]
+const originalSpots=rawSpots as unknown as Spot[]
+// The V5 integrated place directory is the single source for both the main map and place search.
+// Preserve rich V3 detail for existing records, but do not drop newly collected V5 facilities.
+const spots:Spot[] = v5Data.places.map(p=>{
+ const old=originalSpots.find(s=>s.id===p.place_id)
+ const pos: [number,number]|null = mapPinAvailable(p) ? [p.latitude as number,p.longitude as number] : null
+ if(old) return { ...old, position:pos, mapVerified:mapPinTone(p)!=='legacy' && mapPinTone(p)!=='unmapped',
+    address:p.address||old.address, summary:p.services||old.summary,
+    caution:[old.caution, mapPinLabel(p)].filter(Boolean).join(' · '),
+    dataLevel:p.publish_status||old.dataLevel }
+ const kind:Spot['kind'] = p.category==='park'?'park':/도서관/.test(p.category+' '+p.name)?'library':/보건|의료|건강|노인|복지/.test(p.category+' '+p.name)?'health':/시장/.test(p.name)?'market':'public'
+ const purpose=new Set<string>(['생활시설'])
+ if(kind==='park'||/산림|산책|휴양/.test(p.services)) purpose.add('산책')
+ if(/아이|어린이|육아|가족|돌봄|놀이/.test(p.services+' '+p.name)) purpose.add('아이와')
+ if(/체험|전시|문화|도서|강좌|체육|교육|박물관|수영/.test(p.services+' '+p.name)) purpose.add('체험')
+ if(v5Data.benefits.some(b=>b.place_id===p.place_id)) purpose.add('혜택')
+ const kindLabel:Record<Spot['kind'],string>={park:'공원·녹지',library:'도서관',public:'생활·공공시설',health:'건강·복지',market:'시장·상권'}
+ const urls=(p.source_urls||'').split(/[|;]/).map(t=>t.trim()).filter(t=>/^https?:\/\//.test(t))
+ return {id:p.place_id,name:p.name,kind,typeName:kindLabel[kind],tag:p.scope,
+  summary:p.services, purpose:[...purpose],address:p.address,position:pos,photo:null,photoCredit:null,
+  amenities:{}, activity:p.services,eligibility:p.target_users||'이용 대상은 운영기관 확인이 필요해요.',
+  cost:p.cost||'이용료 확인 필요',caution:[p.notes,mapPinLabel(p)].filter(Boolean).join(' · '),
+  basis:p.checked_at||'자료 기준일 확인 필요',sources:urls.map(url=>['공식 안내·자료',url] as [string,string]),
+  dataLevel:p.publish_status,phone:null,mapVerified:mapPinTone(p)!=='legacy'&&mapPinTone(p)!=='unmapped'}
+}).sort((a,b)=>Number(a.kind==='park')-Number(b.kind==='park'))
 const districts=rawPlan.projects as District[]
 const projectLocations=(rawProjects.projects as {id:string;position:number[]|null}[])
 const purposes:{id:Purpose;label:string;icon:string}[]=[
@@ -61,10 +86,11 @@ function Icon({name,size=20}:{name:string;size?:number}){
 }
 function kindIcon(k:string){return k==='park'?'tree':k==='library'?'book':k==='health'?'heart':k==='market'?'market':k==='project'?'building':'gift'}
 function tagForSpot(k:string){return k==='park'?'산책·휴식':k==='library'?'도서관':k==='health'?'건강·보건':k==='market'?'장보기':'생활·공공'}
-function markerIcon(k:string,active:boolean,overlap=0){
- const klass=k==='project'?'dn-marker--project':k==='park'?'dn-marker--park':'dn-marker--place'
- const symbol=overlap>1?String(overlap):k==='park'?'♣':k==='project'?'▥':'⌂'
- return L.divIcon({className:'dn-pin-container',html:`<div class="dn-marker ${klass}${active?' is-active':''}">${symbol}</div>`,iconSize:[46,46],iconAnchor:[23,23]})
+function markerIcon(k:string,active:boolean,overlap=0,quality='building_centroid'){
+ const klass=k==='project'?'dn-marker--project':k==='park'?'dn-marker--park':k==='health'?'dn-marker--health':k==='library'?'dn-marker--library':k==='market'?'dn-marker--market':'dn-marker--place'
+ const symbol=overlap>1?String(overlap):k==='park'?'♣':k==='project'?'▥':k==='health'?'+':k==='library'?'▤':k==='market'?'▣':'⌂'
+ const qualityClass=quality==='previous_data_unverified'?' dn-marker--provisional':quality==='address_reference'?' dn-marker--address':''
+ return L.divIcon({className:'dn-pin-container',html:`<div class="dn-marker ${klass}${qualityClass}${active?' is-active':''}">${symbol}</div>`,iconSize:[46,46],iconAnchor:[23,23]})
 }
 function Memo({id}:{id:string}){
  const key='dongnae:personal-note-v3:'+id
@@ -80,7 +106,7 @@ function PhotoTile({place,large=false}:{place:Spot;large?:boolean}){
 function AppSpotDetail({place,onBack,onShowMap}:{place:Spot;onBack:()=>void;onShowMap:()=>void}){
  return <article className="dn-detail"><button className="dn-text-back" type="button" onClick={onBack}><Icon name="back" size={17}/> 목록으로 돌아가기</button><PhotoTile place={place} large/>
   <div className="dn-detail-content"><div className="dn-detail-meta"><span className="dn-chip dn-chip--neutral"><Icon name={kindIcon(place.kind)} size={14}/>{place.typeName}</span><span className="dn-chip dn-chip--neutral"><Icon name="info" size={14}/>{place.dataLevel}</span></div><h2>{place.name}</h2><p className="dn-detail-sub">{place.tag}</p>
-  <div className="dn-address"><Icon name="pin" size={17}/><span>{place.address}</span>{v5Data.places.some(p=>p.place_id===place.id&&p.map_pin_status==='building_centroid')&&place.position&&<button type="button" onClick={onShowMap} className="dn-inline-btn">지도 보기</button>}</div>
+  <div className="dn-address"><Icon name="pin" size={17}/><span>{place.address}</span>{place.position?<button type="button" onClick={onShowMap} className="dn-inline-btn">지도에서 위치 보기</button>:<a className="dn-inline-btn" href={mapSearchUrl(place.address.includes('추가 확인')?place.name:place.address||place.name)} target="_blank" rel="noreferrer">외부 지도에서 주소 검색 ↗</a>}</div>
   <div className="dn-qna"><section><h3><span>01</span> 어떤 곳인가요?</h3><p>{place.summary}</p></section>
   <section><h3><span>02</span> 여기서 무엇을 할 수 있나요?</h3><p>{place.activity}</p><div className="dn-facility-tags">{Object.entries(place.amenities).flatMap(([k,vals])=>vals.slice(0,7).map(v=><span key={k+v}>{v}</span>))}</div></section>
   <section><h3><span>03</span> 나도 이용할 수 있나요?</h3><p>{place.eligibility}</p><p className="dn-cost">{place.cost}</p></section></div>
@@ -119,18 +145,24 @@ export function ResidentStudio({town,boundary,attribution}:Props){
  const townBounds=useMemo(()=>L.geoJSON(boundary).getBounds(),[boundary])
  const isPilot=town.name==='흥해읍'
  const allPlaces=isPilot?spots:[]
- const filteredPlaces=allPlaces.filter(p=>(purpose==='all'||p.purpose.includes(({walk:'산책',kids:'아이와',experience:'체험',services:'생활시설',benefits:'혜택',all:'전체'} as Record<Purpose,string>)[purpose]))&&(!search||`${p.name} ${p.tag} ${p.typeName} ${p.summary} ${p.address}`.includes(search)))
+ const filteredPlaces=allPlaces.filter(p=>{
+  const matches=purpose==='all'||
+   (purpose==='benefits'&&v5Data.benefits.some(b=>b.place_id===p.id))||
+   (purpose==='experience'&&(v5Data.programs.some(e=>e.place_id===p.id)||v5Data.onsite_activities.some(e=>e.place_id===p.id)))||
+   (purpose!=='benefits'&&purpose!=='experience'&&p.purpose.includes(({walk:'산책',kids:'아이와',services:'생활시설',all:'전체'} as Record<string,string>)[purpose]))
+  return matches&&(!search||`${p.name} ${p.tag} ${p.typeName} ${p.summary} ${p.address}`.includes(search))
+ })
  const filteredDistricts=isPilot?districts.filter(d=>`${d.name} ${d.place} ${d.theme}`.includes(search)):[]
  const selectedPlace=theme==='now'?allPlaces.find(p=>p.id===selectedId):undefined
  const selectedProject=theme==='future'?districts.find(d=>'project:'+d.id===selectedId):undefined
  const mapData=useMemo<DataItem[]>(()=>{
   const current=theme==='now'?filteredPlaces.filter(p=>p.position):showCurrent?spots.filter(p=>p.position&&p.kind==='park'):[]
   const next=theme==='future'?filteredDistricts.map(d=>{const a=projectLocations.find(x=>x.id===d.id);return {id:'project:'+d.id,name:d.name+' 도시개발사업',kind:'project',position:a?.position&&a.position.length===2?a.position as [number,number]:null} as DataItem}).filter(x=>x.position):[]
-  return [...current.map(x=>({id:x.id,name:x.name,kind:x.kind,position:x.position})),...next]
+  return [...current.map(x=>({id:x.id,name:x.name,kind:x.kind,position:x.position,quality:v5Data.places.find(p=>p.place_id===x.id)?.map_pin_status||'previous_data_unverified'})),...next]
  },[theme,purpose,search,showCurrent]) // eslint-disable-line react-hooks/exhaustive-deps
  const grouped=useMemo(()=>{
   const g=new Map<string,DataItem[]>()
-  mapData.forEach(p=>{if(!p.position)return;const key=p.position.map(a=>a.toFixed(5)).join('/');g.set(key,[...(g.get(key)??[]),p])})
+  mapData.forEach(p=>{if(!p.position)return;const key=p.position.map(a=>a.toFixed(4)).join('/');g.set(key,[...(g.get(key)??[]),p])})
   return [...g.values()]
  },[mapData])
  function changeTheme(next:Theme){setV5Mode('map');restore();setView('explore');setTheme(next);setSelectedId(null);setClusterItems([]);setSearch('');setSheetOpen(true)}
@@ -156,22 +188,22 @@ export function ResidentStudio({town,boundary,attribution}:Props){
   </nav>}
   {theme==='now' && v5Mode!=='map' ? <ResidentV5Views mode={v5Mode} onOpenPlace={id=>{const place=spots.find(x=>x.id===id);setV5Mode('map');setTheme('now');setPurpose('all');setSearch('');if(place)choose(id,place.position)}}/> :
   <div className="dn-workspace"><section className="dn-map-card" aria-label={`${town.name} 지역 지도`}><div className="dn-map-head"><div><span className="dn-overline">{theme==='now'?'OUR NEIGHBORHOOD':'NEIGHBORHOOD CHANGE'}</span><h2>{theme==='now'?'우리 동네 생활지도':'우리 동네 변화지도'}</h2><p>{theme==='now'?'관심 있는 장소를 지도에서 찾아보세요.':'확인된 계획과 기존 장소의 관계를 살펴보세요.'}</p></div><span className="dn-map-count"><Icon name="pin" size={15}/>{mapData.filter(x=>x.position).length}곳 지도 표시</span></div>
-    <div className="dn-map-frame"><MapContainer center={[36.101,129.349]} zoom={12} bounds={townBounds} boundsOptions={{padding:[32,32]}} className="dn-map" scrollWheelZoom ref={mapRef} zoomControl={false}><TileLayer attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"/><GeoJSON data={boundary} interactive={false} style={{color:'#2E7866',weight:2,fillColor:'#C5E9D8',fillOpacity:.06,dashArray:'5 7'}}/>{grouped.map(group=><Marker key={group[0]!.position!.join('_')} position={group[0]!.position!} icon={markerIcon(group[0]!.kind,group.some(g=>g.id===selectedId),group.length)} eventHandlers={{click:()=>{if(group.length===1){const item=group[0]!;choose(item.id,item.position)}else{setClusterItems(group);setSheetOpen(true);setSelectedId(null)}}}}><Tooltip>{group.length===1?group[0]!.name:`같은 위치의 장소 ${group.length}곳`}</Tooltip></Marker>)}</MapContainer>
-      <div className="dn-map-floating"><span className="dn-map-floating-dot"/><span>{theme==='now'?'기존 자료의 참고 좌표 포함':'대표 위치이며 실제 구역 경계 아님'}</span></div><div className="dn-map-controls"><button type="button" aria-label="지도 확대" onClick={()=>mapRef.current?.zoomIn()}>+</button><button type="button" aria-label="지도 축소" onClick={()=>mapRef.current?.zoomOut()}>−</button><button type="button" aria-label="동네 전체 보기" onClick={()=>mapRef.current?.fitBounds(townBounds,{padding:[32,32]})}><Icon name="compass" size={18}/></button></div>
-    </div><div className="dn-map-bottom"><div className="dn-map-legend"><span><i className="dn-dot dn-dot--park"/>공원·녹지</span><span><i className="dn-dot dn-dot--place"/>생활시설</span><span><i className="dn-dot dn-dot--project"/>개발계획</span></div>{theme==='future'?<label className="dn-map-compare"><input type="checkbox" checked={showCurrent} onChange={e=>setShowCurrent(e.target.checked)}/> 현재 공원도 함께 보기</label>:<small>위치 미확인 장소는 오른쪽 목록에서 안내</small>}</div>
+    <div className="dn-map-frame"><MapContainer center={[36.101,129.349]} zoom={12} bounds={townBounds} boundsOptions={{padding:[32,32]}} className="dn-map" scrollWheelZoom ref={mapRef} zoomControl={false}><TileLayer attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"/><GeoJSON data={boundary} interactive={false} style={{color:'#2E7866',weight:2,fillColor:'#C5E9D8',fillOpacity:.06,dashArray:'5 7'}}/>{grouped.map(group=><Marker key={group[0]!.position!.join('_')} position={group[0]!.position!} icon={markerIcon(group[0]!.kind,group.some(g=>g.id===selectedId),group.length,group[0]!.quality)} eventHandlers={{click:()=>{if(group.length===1){const item=group[0]!;choose(item.id,item.position)}else{setClusterItems(group);setSheetOpen(true);setSelectedId(null)}}}}><Tooltip>{group.length===1?`${group[0]!.name} · ${mapPinLabel(v5Data.places.find(p=>p.place_id===group[0]!.id))} · 혜택 ${v5Data.benefits.filter(b=>b.place_id===group[0]!.id).length}건 · 프로그램 ${v5Data.programs.filter(e=>e.place_id===group[0]!.id).length}건`:`가까운 위치의 장소 ${group.length}곳`}</Tooltip></Marker>)}</MapContainer>
+      <div className="dn-map-floating"><span className="dn-map-floating-dot"/><span>{theme==='now'?'시설·공원 주소 대표점 및 등록 좌표 · 출입구 아님':'대표 위치이며 실제 구역 경계 아님'}</span></div><div className="dn-map-controls"><button type="button" aria-label="지도 확대" onClick={()=>mapRef.current?.zoomIn()}>+</button><button type="button" aria-label="지도 축소" onClick={()=>mapRef.current?.zoomOut()}>−</button><button type="button" aria-label="동네 전체 보기" onClick={()=>mapRef.current?.fitBounds(townBounds,{padding:[32,32]})}><Icon name="compass" size={18}/></button></div>
+    </div><div className="dn-map-bottom"><div className="dn-map-legend"><span><i className="dn-dot dn-dot--park"/>공원·녹지</span><span><i className="dn-dot dn-dot--place"/>생활시설</span><span><i className="dn-dot dn-dot--project"/>개발계획</span>{theme==='now'&&<span><i className="dn-dot dn-dot--provisional"/>과거 위치 자료</span>}</div>{theme==='future'?<label className="dn-map-compare"><input type="checkbox" checked={showCurrent} onChange={e=>setShowCurrent(e.target.checked)}/> 현재 공원도 함께 보기</label>:<small>위치 미확인 {filteredPlaces.filter(p=>!p.position).length}곳은 목록·주소 검색으로 안내</small>}</div>
   </section>
   <aside className={'dn-panel'+(sheetOpen?' is-open':'')}><button className="dn-sheet-handle" type="button" onClick={()=>setSheetOpen(p=>!p)} aria-expanded={sheetOpen}><span/><span>{sheetOpen?'정보 접기':'목록 보기'} <Icon name="chevron" size={15}/></span></button>
     {selectedPlace?<AppSpotDetail place={selectedPlace} onBack={back} onShowMap={focusMap}/>:selectedProject?<ProjectDetail project={selectedProject} onBack={back} onMap={focusProject}/>:<div className="dn-rail" ref={listRef}>
       <div className="dn-rail-heading"><div><span className="dn-overline">{theme==='now'?'EXPLORE THE NEIGHBORHOOD':'WHAT IS CHANGING?'}</span><h2>{theme==='now'?'오늘, 동네에서 뭘 할까요?':'우리 동네에 어떤 변화가?'}</h2><p>{theme==='now'?'하고 싶은 일을 고르면 관련 장소를 모아 보여줘요.':'계획 내용과 실제 개방 여부를 나눠서 확인해요.'}</p></div></div>
       {theme==='future'&&<button className="dn-v4-deeper-link" type="button" onClick={()=>changeView('plan')}><Icon name="layers" size={18}/> <span><strong>도시기본계획과 실제 변화 비교</strong><small>2030 계획 방향 · 변화 기록 · 인구계획 비교</small></span><Icon name="arrow" size={17}/></button>}
-      {theme==='now'&&<div className="dn-purposes" role="group" aria-label="장소 탐색 목적">{purposes.map(p=><button type="button" key={p.id} className={'dn-purpose'+(purpose===p.id?' is-active':'')} aria-pressed={purpose===p.id} onClick={()=>{if(p.id==='benefits'){setV5Mode('benefits')}else if(p.id==='experience'){setV5Mode('programs')}else{setPurpose(p.id);setSearch('')}}}><Icon name={p.icon} size={17}/>{p.label}</button>)}</div>}
+      {theme==='now'&&<div className="dn-purposes" role="group" aria-label="장소 탐색 목적">{purposes.map(p=><button type="button" key={p.id} className={'dn-purpose'+(purpose===p.id?' is-active':'')} aria-pressed={purpose===p.id} onClick={()=>{setPurpose(p.id);setSearch('');setSelectedId(null)}}><Icon name={p.icon} size={17}/>{p.label}</button>)}</div>}
       <label className="dn-search"><Icon name="search" size={19}/><input aria-label="장소·사업 검색" type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder={theme==='now'?'장소·활동을 검색해 보세요':'개발사업 이름을 검색해 보세요'}/></label>
       {theme==='now'&&purpose==='experience'&&<div className="dn-feature-note"><div className="dn-feature-note-icon"><Icon name="calendar" size={21}/></div><div><strong>행사 정보도 함께 찾을 수 있어요</strong><p>모집 중인지 확인된 행사만 그렇게 표시해요. 지역 공식 일정을 확인해 보세요.</p><a href="https://pohang.go.kr/phtour/wmap/festival/index.do?date_type=5&menu_idx=29" rel="noreferrer" target="_blank">포항시 공식 행사 일정 <Icon name="external" size={14}/></a></div></div>}
       {theme==='now'&&purpose==='benefits'&&<ResidentBenefitCards onChoosePlace={id=>{const place=spots.find(x=>x.id===id);if(place)choose(id,place.position)}}/>}
       {clusterItems.length>1&&<div className="dn-cluster-pick"><strong>같은 위치에 표시된 장소 {clusterItems.length}곳</strong><p>원하는 장소를 선택하세요.</p>{clusterItems.map(item=><button type="button" key={item.id} onClick={()=>choose(item.id,item.position)}>{item.name} <Icon name="arrow" size={15}/></button>)}</div>}
       <div className="dn-list-title"><h3>{theme==='now'?'추천 장소':'주요 개발사업'}</h3><span>{activeCount}곳 · {theme==='now'?'선별된 대표 장소':'기존 고시자료 기준'}</span></div>
-      {theme==='now'?<div className="dn-place-list">{filteredPlaces.map(place=><button key={place.id} type="button" className="dn-place-card" onClick={()=>choose(place.id,place.position)}><PhotoTile place={place}/><span className="dn-place-card-info"><span className="dn-place-kind"><Icon name={kindIcon(place.kind)} size={14}/>{tagForSpot(place.kind)}</span><strong>{place.name}</strong><span className="dn-place-summary">{place.summary}</span><span className="dn-place-foot"><Icon name="check" size={13}/>{place.dataLevel}</span></span><span className="dn-place-arrow"><Icon name="arrow" size={17}/></span></button>)}{filteredPlaces.length===0&&<div className="dn-empty">이 조건에서 연결된 장소가 아직 없어요.<small>다른 목적을 선택하거나 검색어를 바꿔 보세요.</small></div>}</div>:<div className="dn-place-list dn-project-list">{filteredDistricts.map(project=><button type="button" key={project.id} className="dn-place-card dn-project-card" onClick={()=>{const x=projectLocations.find(p=>p.id===project.id);choose('project:'+project.id,x?.position?x.position as [number,number]:null)}}><div className="dn-project-icon"><Icon name="building" size={25}/></div><span className="dn-place-card-info"><span className="dn-place-kind">개발사업 · 기록 확인</span><strong>{project.name} 도시개발사업</strong><span className="dn-place-summary">{project.place} 일원 · 시설별 개방일 미확인</span><span className="dn-place-foot"><Icon name="note" size={13}/>{project.notice?'고시 이력 있음':'과거 계획자료'}</span></span><span className="dn-place-arrow"><Icon name="arrow" size={17}/></span></button>)}{filteredDistricts.length===0&&<div className="dn-empty">이 조건에서 확인된 사업이 없어요.</div>}</div>}
-      <div className="dn-rail-bottom"><Icon name="info" size={18}/><p>{theme==='now'?'일부 마커는 기존 V4 자료의 위치로 추가 검증이 필요해요. V5.2에서 검증된 위치는 장소 비교 화면에서 구분해 보여줘요.':'사업기간은 개별 시설 개방일과 달라요. 확인되지 않은 효과나 사업구역 경계는 표시하지 않아요.'}</p></div>
+      {theme==='now'?<div className="dn-place-list">{filteredPlaces.map(place=><button key={place.id} type="button" className="dn-place-card" onClick={()=>choose(place.id,place.position)}><PhotoTile place={place}/><span className="dn-place-card-info"><span className="dn-place-kind"><Icon name={kindIcon(place.kind)} size={14}/>{tagForSpot(place.kind)}</span><strong>{place.name}</strong><span className="dn-place-summary">{place.summary}</span>{(v5Data.benefits.some(b=>b.place_id===place.id)||v5Data.programs.some(e=>e.place_id===place.id))&&<span className="dn-v552-linked-badges">{v5Data.benefits.some(b=>b.place_id===place.id)&&<small>혜택 연결</small>}{v5Data.programs.some(e=>e.place_id===place.id)&&<small>프로그램 연결</small>}</span>}<span className="dn-place-foot"><Icon name="check" size={13}/>{place.dataLevel}</span></span><span className="dn-place-arrow"><Icon name="arrow" size={17}/></span></button>)}{filteredPlaces.length===0&&<div className="dn-empty">이 조건에서 연결된 장소가 아직 없어요.<small>다른 목적을 선택하거나 검색어를 바꿔 보세요.</small></div>}</div>:<div className="dn-place-list dn-project-list">{filteredDistricts.map(project=><button type="button" key={project.id} className="dn-place-card dn-project-card" onClick={()=>{const x=projectLocations.find(p=>p.id===project.id);choose('project:'+project.id,x?.position?x.position as [number,number]:null)}}><div className="dn-project-icon"><Icon name="building" size={25}/></div><span className="dn-place-card-info"><span className="dn-place-kind">개발사업 · 기록 확인</span><strong>{project.name} 도시개발사업</strong><span className="dn-place-summary">{project.place} 일원 · 시설별 개방일 미확인</span><span className="dn-place-foot"><Icon name="note" size={13}/>{project.notice?'고시 이력 있음':'과거 계획자료'}</span></span><span className="dn-place-arrow"><Icon name="arrow" size={17}/></span></button>)}{filteredDistricts.length===0&&<div className="dn-empty">이 조건에서 확인된 사업이 없어요.</div>}</div>}
+      <div className="dn-rail-bottom"><Icon name="info" size={18}/><p>{theme==='now'?'지도 마커는 수집자료의 등록 좌표·건물 대표점·주소 대표점입니다. 입구 좌표가 아니며, 테두리 마커는 과거 위치 자료로 재검증이 필요해요.':'사업기간은 개별 시설 개방일과 달라요. 확인되지 않은 효과나 사업구역 경계는 표시하지 않아요.'}</p></div>
     </div>}
   </aside></div>}</>:view==='plan'?<ResidentDeepDive code={String(boundary.properties?.adm_cd??'37012110')} townName={town.name} onSelectProject={jumpToProject} onExplore={()=>{changeView('explore');changeTheme('future')}}/>:<ResidentParticipation code={String(boundary.properties?.adm_cd??'37012110')} townName={town.name}/>}<footer className="dn-footer"><span>동네알기 · 주민 질문 중심 시범 화면</span><span>공식자료와 개인 메모는 구분됩니다 · {attribution}</span></footer></div>
  </main>

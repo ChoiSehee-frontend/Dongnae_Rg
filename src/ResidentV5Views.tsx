@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { MapContainer, Marker, TileLayer, Tooltip } from 'react-leaflet'
+import { MapContainer, Marker, TileLayer, Tooltip, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import data from './data/v5_data.json'
 import './resident-v5.css'
+import {mapPinAvailable,mapPinLabel,mapPinTone,mapSearchUrl} from './mapLocations'
 
 type Place = typeof data.places[number]
 type Benefit = typeof data.benefits[number]
@@ -23,9 +24,28 @@ const validUrl = (url: string | undefined): string | undefined => {
   return candidate
 }
 const placeName = (id: string): string => places.find(p => p.place_id === id)?.name || '연결된 장소 미확인'
-const isVerified = (p: Place) => p.map_pin_status === 'building_centroid' && typeof p.latitude === 'number' && typeof p.longitude === 'number'
+const isMapped = (p: Place) => mapPinAvailable(p)
 const legacyDetailIds = new Set(['park:47113-00079','park:47113-00091','park:47113-00089','park:47113-00085','park:47113-00083','park:47113-00081','park:47113-00080','spot:sabang','spot:doeum','place:library','place:health','place:office','place:market','place:ainuri'])
-const makePin = (selected: boolean) => L.divIcon({className: 'dn-v5-pin-shell', html: `<span class="dn-v5-pin${selected ? ' active' : ''}">⌖</span>`, iconSize:[30,30],iconAnchor:[15,15]})
+const makePin = (p:Place,selected:boolean) => {
+ const tone=mapPinTone(p)
+ const symbol=p.category==='park'?'♣':/도서관/.test(p.name)?'▤':/보건|노인|복지/.test(p.name)?'+':/체육|수영/.test(p.name)?'◈':'⌂'
+ return L.divIcon({className:'dn-v5-pin-shell',html:`<span class="dn-v5-pin dn-v5-pin--${tone}${selected?' active':''}">${symbol}</span>`,iconSize:[36,36],iconAnchor:[18,18]})
+}
+function MapViewport({items,selectedId}:{items:Place[];selectedId:string|null}){
+ const map=useMap()
+ const locs=useMemo(()=>items.filter(isMapped),[items])
+ const signature=locs.map(p=>p.place_id).join('|')
+ useEffect(()=>{
+  if(!locs.length)return
+  const bounds=L.latLngBounds(locs.map(p=>[p.latitude as number,p.longitude as number]))
+  if(bounds.isValid())map.fitBounds(bounds.pad(.12),{padding:[20,20],maxZoom:14,animate:false})
+ },[map,signature]) // the filtered set changes when the search/category changes
+ useEffect(()=>{
+  const p=items.find(x=>x.place_id===selectedId)
+  if(p&&isMapped(p))map.setView([p.latitude as number,p.longitude as number],Math.max(14,map.getZoom()),{animate:false})
+ },[map,selectedId])
+ return null
+}
 
 function Source({url, checked}: {url?: string, checked?:string}) {
   const safe = validUrl(url)
@@ -108,7 +128,7 @@ export function ResidentV5Views({mode, onOpenPlace}: {mode:ViewMode; onOpenPlace
   const selectedPlace = places.find(p=>p.place_id===selectedPlaceId) || null
   const selectedBenefit = benefits.find(b=>b.benefit_id===selectedBenefitId) || null
   const selectedProgram = programs.find(p=>p.program_id===selectedProgramId) || null
-  const mapPlaces = sortedPlaces.filter(isVerified)
+  const mapPlaces = sortedPlaces.filter(isMapped)
 
   return <section className="dn-v5-section" aria-label="V5.5 주민 생활 정보와 시각화">
     <div className="dn-v5-heading"><span className="dn-v5-kicker">생활에 바로 쓰는 동네 정보 · V5.5.1</span><h2>{mode==='benefits'?'나는 어떤 혜택을 누릴 수 있을까?':mode==='places'?'어디에서 무엇을 할 수 있을까?':'언제, 어디서 참여할 수 있을까?'}</h2><p>{mode==='benefits'?'대상과 이용조건을 기준으로 찾아보세요. 해당 여부는 공식 안내에서 확인해야 해요.':mode==='places'?'공원·도서관·체육시설·의료·문화·생활편의를 한 번에 비교할 수 있어요.':'모집 여부가 확인되지 않은 일정과 이미 지난 행사는 분리해서 보여줘요.'}</p></div>
@@ -134,7 +154,7 @@ export function ResidentV5Views({mode, onOpenPlace}: {mode:ViewMode; onOpenPlace
         {sortedPlaces.length>12&&!showAll&&<button className="dn-v5-more" type="button" onClick={()=>setShowAll(true)}>나머지 장소 {sortedPlaces.length-12}곳 더 보기</button>}
         {!sortedPlaces.length&&<p className="dn-v5-empty">해당 조건의 자료가 아직 없어요.</p>}
       </div><div className="dn-v5-detail">
-        {selectedPlace?<><span className="dn-v5-kicker">장소별 이용정보</span><h3>{selectedPlace.name}</h3><p className="dn-v5-lead">{selectedPlace.services}</p><dl><dt>주소</dt><dd>{selectedPlace.address}</dd><dt>운영시간</dt><dd>{selectedPlace.hours || '별도 확인 필요'}</dd><dt>비용</dt><dd>{selectedPlace.cost || '별도 확인 필요'}</dd><dt>감면·혜택</dt><dd>{selectedPlace.discount || '해당 내용 확인되지 않음'}</dd><dt>예약</dt><dd>{selectedPlace.booking || '방문 전 운영기관 확인'}</dd><dt>지도 위치</dt><dd>{isVerified(selectedPlace)?'OSM 건물 대표점 · 출입구 아님': '정확한 건물·입구 위치 미검증'}</dd></dl>
+        {selectedPlace?<><span className="dn-v5-kicker">장소별 이용정보</span><h3>{selectedPlace.name}</h3><p className="dn-v5-lead">{selectedPlace.services}</p><dl><dt>주소</dt><dd>{selectedPlace.address}</dd><dt>운영시간</dt><dd>{selectedPlace.hours || '별도 확인 필요'}</dd><dt>비용</dt><dd>{selectedPlace.cost || '별도 확인 필요'}</dd><dt>감면·혜택</dt><dd>{selectedPlace.discount || '해당 내용 확인되지 않음'}</dd><dt>예약</dt><dd>{selectedPlace.booking || '방문 전 운영기관 확인'}</dd><dt>지도 위치</dt><dd>{mapPinLabel(selectedPlace)} {!isMapped(selectedPlace)&&<a href={mapSearchUrl(selectedPlace.address.includes('추가 확인')?selectedPlace.name:selectedPlace.address||selectedPlace.name)} target="_blank" rel="noreferrer">외부 지도에서 주소 검색 ↗</a>}</dd></dl>
           <OnsiteActivities placeId={selectedPlace.place_id}/>
           {benefits.filter(b=>b.place_id===selectedPlace.place_id).length>0&&<div className="dn-v5-related"><strong>이곳의 혜택</strong>{benefits.filter(b=>b.place_id===selectedPlace.place_id).map(b=><button key={b.benefit_id} type="button" onClick={()=>setSelectedBenefitId(b.benefit_id)}>{b.title}</button>)}</div>}
           {selectedBenefit?.place_id===selectedPlace.place_id&&<p className="dn-v5-related-extra">{selectedBenefit.cost_or_amount} · {selectedBenefit.application}</p>}
@@ -142,7 +162,7 @@ export function ResidentV5Views({mode, onOpenPlace}: {mode:ViewMode; onOpenPlace
           <Source url={selectedPlace.source_urls} checked={selectedPlace.checked_at}/>{onOpenPlace&&legacyDetailIds.has(selectedPlace.place_id)&&<button type="button" className="dn-v5-more" onClick={()=>onOpenPlace(selectedPlace.place_id)}>기존 상세지도에서 보기 →</button>}
         </>:<div className="dn-v5-placeholder"><span>⌖</span><strong>장소를 선택해 주세요</strong><p>위치·서비스·요금·운영정보를 같은 형식으로 비교하고, 확인되지 않은 정보는 숨기지 않아요.</p></div>}
       </div></div>
-      <div className="dn-v5-verified"><div><h3>건물 위치 확인 {mapPlaces.length}곳</h3><p>V5.5.1까지 OSM 건물 대표점으로 확인된 장소만 지도에 표시해요. 나머지 장소는 목록의 주소로 확인할 수 있어요.</p></div><div className="dn-v5-smallmap"><MapContainer center={[36.1128,129.3446]} zoom={14} scrollWheelZoom={false} style={{height:'100%',width:'100%'}}><TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'/>{mapPlaces.map(p=><Marker key={p.place_id} position={[p.latitude as number,p.longitude as number]} icon={makePin(selectedPlaceId===p.place_id)} eventHandlers={{click:()=>setSelectedPlaceId(p.place_id)}}><Tooltip>{p.name} · 건물 대표점</Tooltip></Marker>)}</MapContainer></div></div>
+      <div className="dn-v5-verified"><div><h3>선택 조건의 지도 마커 {mapPlaces.length}곳</h3><p>전체 장소 {sortedPlaces.length}곳 중 좌표가 있는 장소를 표시해요. 기존 공공데이터 좌표, 건물·주소 대표점을 구분하며 출입구를 뜻하지 않아요.</p><div className="dn-v5-mapkey"><span><i className="dn-v5-mapkey-dot"/>확인된 주소·등록 좌표</span><span><i className="dn-v5-mapkey-dot is-old"/>이전 자료의 참고 좌표</span></div>{sortedPlaces.length>mapPlaces.length&&<p className="dn-v5-unmapped">위치 미확인 {sortedPlaces.length-mapPlaces.length}곳: 목록의 주소에서 외부 지도 검색 가능</p>}</div><div className="dn-v5-smallmap"><MapContainer center={[36.1128,129.3446]} zoom={12} scrollWheelZoom={false} style={{height:'100%',width:'100%'}}><MapViewport items={sortedPlaces} selectedId={selectedPlaceId}/><TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'/>{mapPlaces.map(p=><Marker key={p.place_id} position={[p.latitude as number,p.longitude as number]} icon={makePin(p,selectedPlaceId===p.place_id)} eventHandlers={{click:()=>setSelectedPlaceId(p.place_id)}}><Tooltip>{p.name} · {mapPinLabel(p)}</Tooltip></Marker>)}</MapContainer></div></div>
     </>}
     {mode==='programs' && <>
       <div className="dn-v5-filters" role="group" aria-label="프로그램 일정 상태">{[['dated','현재·예정 / 접수 기한'],['all','전체 기록'],['past','지난 행사'],['unknown','일정 미확인']].map(([k,label])=><button type="button" key={k} aria-pressed={programFilter===k} onClick={()=>{setProgramFilter(k);setSelectedProgramId(null)}}>{label}</button>)}</div>
@@ -238,7 +258,7 @@ export function ResidentV5PlaceExtra({placeId}:{placeId:string}){
     {p.booking&&<p><strong>신청·예약</strong> {p.booking}</p>}
     {linked.length>0&&<div className="dn-v5-extra-list"><strong>여기서 이용할 수 있는 혜택</strong>{linked.map(b=><details key={b.benefit_id}><summary>{b.title}</summary><p>{b.target_users}</p><p>{b.cost_or_amount}</p><p>{b.application}</p><Source url={b.source_url} checked={b.checked_at}/></details>)}</div>}
     {linkedPrograms.length>0&&<div className="dn-v5-extra-list"><strong>이곳의 프로그램 기록</strong>{linkedPrograms.map(e=><p key={e.program_id}>{e.title} · {programPhase(e)==='past'?'지난 행사':e.status}</p>)}</div>}
-    <InfoNotice>{p.map_pin_status==='building_centroid'?'위치 좌표는 건물 대표점이고 출입구가 아니에요.':'건물 위치가 검증되지 않아 V5.5 비교지도에는 표시하지 않았어요. 주소는 별도 확인하세요.'} 자료 기준일과 실제 방문 시점은 다를 수 있어요.</InfoNotice>
+    <InfoNotice>{isMapped(p)?mapPinLabel(p):'수치 좌표가 없는 장소는 주소를 외부 지도에서 검색할 수 있어요.'} 자료 기준일과 실제 방문 시점은 다를 수 있어요.</InfoNotice>
     <Source url={p.source_urls} checked={p.checked_at}/>
   </section>
 }

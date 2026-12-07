@@ -4,7 +4,7 @@ import {HeunghaePlan,HeunghaeChanges} from './GokgangStudy'
 import {TownData} from './TownData'
 import {Feedback} from './Feedback'
 import benefits from './data/resident-benefits-v4.json'
-import {ChangeAtlas} from './ChangeAtlas'
+import {ResidentV5ChangeTimeline} from './ResidentV5Views'
 
 export type DeepDiveSection='plan'|'changes'|'stats'
 
@@ -20,7 +20,7 @@ export function ResidentDeepDive({code,townName,onSelectProject,onExplore}:{code
   </div>
   <div className="dn-v4-deep-content">
    {section==='plan'&&<HeunghaePlan onSelect={onSelectProject}/>}
-   {section==='changes'&&<><div className="dn-v4-metric-caution"><strong>‘달성도’는 어떻게 읽어야 하나요?</strong><p>계획 인구와 관측 인구의 단순 비율은 공식 계획 달성률이 아니에요. 사업 인가 기록은 준공이나 시설 개방을 뜻하지 않아요. 자료의 기준 연도와 공간 범위를 확인해 주세요.</p></div><ChangeAtlas/><details className="dn-v4-legacy-analysis"><summary>추가 분석 · 흥해읍 인구와 기존 사업 기록</summary><HeunghaeChanges onSelect={onSelectProject}/></details></>}
+   {section==='changes'&&<><div className="dn-v4-metric-caution"><strong>‘달성도’는 어떻게 읽어야 하나요?</strong><p>계획 인구와 관측 인구의 단순 비율은 공식 계획 달성률이 아니에요. 사업 인가 기록은 준공이나 시설 개방을 뜻하지 않아요. 자료의 기준 연도와 공간 범위를 확인해 주세요.</p></div><ResidentV5ChangeTimeline/><HeunghaeChanges onSelect={onSelectProject}/></>}
    {section==='stats'&&<TownData code={code}/>}
   </div>
  </section>
