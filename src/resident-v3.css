@@ -25,3 +25,16 @@
 .dn-dot--provisional{background:#fff!important;border:2px dashed #225d4b!important}
 .dn-v552-linked-badges{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 5px}
 .dn-v552-linked-badges small{display:inline-block;background:#edf4ee;border:1px solid #c3d9c9;color:#2e6650;border-radius:5px;padding:2px 5px;font-size:10px;font-weight:650}
+
+/* V5.7.2 development map: distinguish district-linked points and regional reference. */
+.dn-marker--project-legacy{border:2px dashed #7653b6;background:#fff;color:#7653b6}
+.dn-marker--project-region{border:2px dashed #7653b6;background:#fff;color:#7653b6;font-size:19px}
+.dn-project-region-label{position:absolute;top:39px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:750;color:#68469b;background:#fff;padding:2px 5px;border:1px dashed #a494bd;border-radius:4px;pointer-events:none}
+.dn-project-region-dot{display:inline-block;width:10px;height:10px;border:1.5px dashed #7653b6;border-radius:3px;background:white}
+.dn-project-location-evidence{background:#f8f5fc;border:1px solid #e3d9ef;border-radius:10px;padding:12px;margin:10px 0 16px;color:#5a4b70;font-size:12px;line-height:1.6}
+.dn-project-location-evidence strong{font-size:13px;color:#68469b}
+.dn-project-location-evidence p{margin:5px 0}
+.dn-project-location-evidence div{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.dn-project-location-evidence a{color:#68469b;text-decoration:underline}
+.dn-project-location-evidence.is-regional{border-style:dashed}
+@media(max-width:600px){.dn-map-head--future{flex-wrap:wrap;gap:5px}.dn-map-head--future .dn-map-count{white-space:normal}.dn-map-floating{max-width:calc(100% - 74px)}}

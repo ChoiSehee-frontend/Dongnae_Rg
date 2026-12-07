@@ -16,7 +16,7 @@ for(const p of places){
  }
  statusCount[p.map_pin_status]=(statusCount[p.map_pin_status]||0)+1
 }
-if(places.length!==25||coords.size!==19)throw Error(`Expected 25 places and 19 mapped, got ${places.length} and ${coords.size}`)
+if(places.length!==25||coords.size!==22)throw Error(`Expected 25 places and 22 mapped, got ${places.length} and ${coords.size}`)
 for(const pg of data.programs){if(pg.place_id&&!ids.has(pg.place_id))throw Error(`Unlinked program: ${pg.program_id}`)}
 for(const b of data.benefits){if(b.place_id&&!ids.has(b.place_id))throw Error(`Unlinked benefit: ${b.benefit_id}`)}
-console.log('PASS V5.5.2 map:',JSON.stringify(statusCount),'[19/25 geocoded; 6 have external address search]')
+console.log('PASS V5.5.2 map:',JSON.stringify(statusCount),'[22/25 geocoded; 3 have external address search]')

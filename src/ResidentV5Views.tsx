@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { MapContainer, Marker, TileLayer, Tooltip, useMap } from 'react-leaflet'
+import { MapContainer, Marker, TileLayer, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import data from './data/v5_data.json'
 import './resident-v5.css'
 import {mapPinAvailable,mapPinLabel,mapPinTone,mapSearchUrl} from './mapLocations'
+import { MarkerHoverTooltip, markerCategory } from './MarkerHoverTooltip'
 
 type Place = typeof data.places[number]
 type Benefit = typeof data.benefits[number]
@@ -162,7 +163,7 @@ export function ResidentV5Views({mode, onOpenPlace}: {mode:ViewMode; onOpenPlace
           <Source url={selectedPlace.source_urls} checked={selectedPlace.checked_at}/>{onOpenPlace&&legacyDetailIds.has(selectedPlace.place_id)&&<button type="button" className="dn-v5-more" onClick={()=>onOpenPlace(selectedPlace.place_id)}>기존 상세지도에서 보기 →</button>}
         </>:<div className="dn-v5-placeholder"><span>⌖</span><strong>장소를 선택해 주세요</strong><p>위치·서비스·요금·운영정보를 같은 형식으로 비교하고, 확인되지 않은 정보는 숨기지 않아요.</p></div>}
       </div></div>
-      <div className="dn-v5-verified"><div><h3>선택 조건의 지도 마커 {mapPlaces.length}곳</h3><p>전체 장소 {sortedPlaces.length}곳 중 좌표가 있는 장소를 표시해요. 기존 공공데이터 좌표, 건물·주소 대표점을 구분하며 출입구를 뜻하지 않아요.</p><div className="dn-v5-mapkey"><span><i className="dn-v5-mapkey-dot"/>확인된 주소·등록 좌표</span><span><i className="dn-v5-mapkey-dot is-old"/>이전 자료의 참고 좌표</span></div>{sortedPlaces.length>mapPlaces.length&&<p className="dn-v5-unmapped">위치 미확인 {sortedPlaces.length-mapPlaces.length}곳: 목록의 주소에서 외부 지도 검색 가능</p>}</div><div className="dn-v5-smallmap"><MapContainer center={[36.1128,129.3446]} zoom={12} scrollWheelZoom={false} style={{height:'100%',width:'100%'}}><MapViewport items={sortedPlaces} selectedId={selectedPlaceId}/><TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'/>{mapPlaces.map(p=><Marker key={p.place_id} position={[p.latitude as number,p.longitude as number]} icon={makePin(p,selectedPlaceId===p.place_id)} eventHandlers={{click:()=>setSelectedPlaceId(p.place_id)}}><Tooltip>{p.name} · {mapPinLabel(p)}</Tooltip></Marker>)}</MapContainer></div></div>
+      <div className="dn-v5-verified"><div><h3>선택 조건의 지도 마커 {mapPlaces.length}곳</h3><p>전체 장소 {sortedPlaces.length}곳 중 좌표가 있는 장소를 표시해요. 기존 공공데이터 좌표, 건물·주소 대표점을 구분하며 출입구를 뜻하지 않아요.</p><div className="dn-v5-mapkey"><span><i className="dn-v5-mapkey-dot"/>확인된 주소·등록 좌표</span><span><i className="dn-v5-mapkey-dot is-old"/>이전 자료의 참고 좌표</span></div>{sortedPlaces.length>mapPlaces.length&&<p className="dn-v5-unmapped">위치 미확인 {sortedPlaces.length-mapPlaces.length}곳: 목록의 주소에서 외부 지도 검색 가능</p>}</div><div className="dn-v5-smallmap"><MapContainer center={[36.1128,129.3446]} zoom={12} scrollWheelZoom={false} style={{height:'100%',width:'100%'}}><MapViewport items={sortedPlaces} selectedId={selectedPlaceId}/><TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'/>{mapPlaces.map(p=><Marker key={p.place_id} position={[p.latitude as number,p.longitude as number]} icon={makePin(p,selectedPlaceId===p.place_id)} eventHandlers={{click:()=>setSelectedPlaceId(p.place_id)}}><MarkerHoverTooltip name={p.name} category={markerCategory(p.category,p.name)} outsideTown={p.scope!=='흥해읍'} approximate={p.map_pin_status==='previous_data_unverified'}/></Marker>)}</MapContainer></div></div>
     </>}
     {mode==='programs' && <>
       <div className="dn-v5-filters" role="group" aria-label="프로그램 일정 상태">{[['dated','현재·예정 / 접수 기한'],['all','전체 기록'],['past','지난 행사'],['unknown','일정 미확인']].map(([k,label])=><button type="button" key={k} aria-pressed={programFilter===k} onClick={()=>{setProgramFilter(k);setSelectedProgramId(null)}}>{label}</button>)}</div>
