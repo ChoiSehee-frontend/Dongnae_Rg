@@ -31,7 +31,7 @@ function CategoryBadge({group}:{group:number}){
 }
 type Item={id:string; group:number; title:string; note:string; pos?:[number,number]; rows:[string,string][]; sources:[string,string][]}
 const librarySource='https://pohang.go.kr/news/bbs/view.do?bbsType=235&idx=800396&mid=0101000000'
-const life:Item[]=[
+export const life:Item[]=[
  {id:'heunghae-recovery',group:2,title:'흥해 지진피해지역 특별재생사업',note:'흥해읍 소재지 · 지진 피해 복구와 생활시설 확충',rows:[
  ['대상','북구 흥해읍 소재지 일원 · 약 120만㎡'],['계획기간','2019~2023년 · 시청 사업개요 기준'],['계획 사업비','2,257억원'],['재원','국비 767억 · 도비 104억 · 시비 1,286억 · 민간 100억'],['마을회관','9곳 · 내진보강·리모델링 계획'],['문화·체육','남성리 대웅파크 2차 부지 · 수영장·체육관·생활문화센터 계획'],['공공도서관','포은흥해도서관 · 2025년 3월 개관 확인'],['전체 준공','미확인 · 개별 시설 개관과 구분']
  ],sources:[['포항시 · 특별재생사업 개요','https://www.pohang.go.kr/dept/contents.do?mid=0302020500'],['포항시 · 도서관 개관',librarySource]]},

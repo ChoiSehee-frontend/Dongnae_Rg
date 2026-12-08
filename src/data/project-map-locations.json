@@ -1,0 +1,54 @@
+{
+  "locations": [
+    {
+      "id": "gokgang",
+      "position": [36.106108, 129.392338],
+      "kind": "legacy_reference",
+      "label": "기존 곡강지구 참고점",
+      "basis": "기존 projects.json의 대표 좌표를 유지. 포항시 고시로 사업명·위치는 확인했으나 좌표의 원 출처 및 사업구역 경계는 재검증 필요.",
+      "address": "포항시 북구 흥해읍 곡강리 일원",
+      "projectSource": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=638365",
+      "coordinateSource": null
+    },
+    {
+      "id": "iin",
+      "position": [36.0753968325632, 129.334902420237],
+      "kind": "related_site",
+      "label": "이인지구 내 단지 대표점",
+      "basis": "대한주택건설협회 분양정보에서 KTX포항역 삼구트리니엔(이인지구 24B 1L 외 4필) 확인. 동일 명칭의 도로명주소 대표점 사용. 사업구역 중심·경계가 아님.",
+      "address": "포항시 북구 흥해읍 이인로 56 (포항역삼구트리니엔)",
+      "projectSource": "https://www.khba.or.kr/user/isale/moveInInfo.do?busiResuSeq=19&memSeq=1988-0130",
+      "coordinateSource": "https://jusoga.com/b/4711325049100000000000008/경상북도-포항시-북구-흥해읍-이인로-56-포항역삼구트리니엔"
+    },
+    {
+      "id": "chogok",
+      "position": [36.098515, 129.333984],
+      "kind": "related_site",
+      "label": "초곡지구 내 단지 대표점",
+      "basis": "대한주택건설협회 공개 분양정보에서 초곡 삼구트리니엔 시티(초곡지구 86B 1L, 2L) 확인. 동일 단지 도로명주소 등록점 사용. 사업구역 중심·경계가 아님.",
+      "address": "포항시 북구 흥해읍 초곡지구로58번길 52 (초곡삼구트리니엔시티)",
+      "projectSource": "https://www.khba.or.kr/print/isale_print.do?busiResuSeq=18&memSeq=1988-0130",
+      "coordinateSource": "https://findby.co.kr/details/37560-471134853246-st-652c1046f27008be2c61ff84"
+    },
+    {
+      "id": "namok",
+      "position": [36.1018296, 129.3440787],
+      "kind": "related_site",
+      "label": "남옥지구 내 단지 대표점",
+      "basis": "대한주택건설협회 분양정보에서 흥해 서희스타힐스 더 캐슬(남옥지구 B1블록 1롯트) 확인. 동일 단지 도로명주소 등록점 사용. 사업구역 중심·경계가 아님.",
+      "address": "포항시 북구 흥해읍 남옥로 20 (흥해서희스타힐스더캐슬)",
+      "projectSource": "https://www.khba.or.kr/user/isale/isaleInfo.do?busiResuSeq=35&memSeq=1994-0001",
+      "coordinateSource": "https://ko.findby.co.kr/details/37546-471133353058-st-652c1041f27008be2c61ef86"
+    },
+    {
+      "id": "seonggok",
+      "position": [36.091232, 129.346164],
+      "kind": "regional_reference",
+      "label": "성곡리 지역 참고점 · 사업구역 미확인",
+      "basis": "포항시 공식 사업현황에서 성곡지구 소재지가 성곡리임을 확인. 성곡1리경로당 공공데이터 재게시 좌표를 지역 탐색에만 사용. 경로당이 사업구역 안에 있는지 확인되지 않았으므로 사업 위치나 경계로 해석하면 안 됨.",
+      "address": "포항시 북구 흥해읍 성곡북길38번길 1 (성곡1리경로당)",
+      "projectSource": "https://www1.pohang.go.kr/dept/contents.do?mid=0301020000",
+      "coordinateSource": "https://fshh.purpleo.co.kr/view/27345"
+    }
+  ]
+}

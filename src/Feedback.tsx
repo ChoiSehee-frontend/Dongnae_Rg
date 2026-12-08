@@ -36,10 +36,19 @@ function readSavedNote(key: string, fallbackTown: string): Note | null {
 
 export function Feedback({ id, townName = '' }: { id: string; townName?: string }) {
   const key = 'dongnae:draft:' + id
-  const [note, setNote] = useState<Note>(() => readNote(key, townName))
+  const draftKey = key + ':editing'
+  const [note, setNote] = useState<Note>(() => {
+    try { return localStorage.getItem(draftKey) ? readNote(draftKey, townName) : readNote(key, townName) }
+    catch { return readNote(key, townName) }
+  })
   const [savedNote, setSavedNote] = useState<Note | null>(() => readSavedNote(key, townName))
   const [message, setMessage] = useState('')
-  const update = (field: keyof Note, value: string) => { setNote(old => ({ ...old, [field]: value })); setMessage('') }
+  const update = (field: keyof Note, value: string) => {
+    const next = { ...note, [field]: value }
+    setNote(next)
+    try { localStorage.setItem(draftKey, JSON.stringify(next)); setMessage('작성 중인 내용이 이 브라우저에 임시저장됐어요.') }
+    catch { setMessage('임시저장에 실패했어요. 내용을 복사해 보관해 주세요.') }
+  }
 
   function save(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -47,11 +56,11 @@ export function Feedback({ id, townName = '' }: { id: string; townName?: string 
       setMessage('장소·경험·제안 세 항목을 입력해 주세요.')
       return
     }
-    try { localStorage.setItem(key, JSON.stringify(note)); setSavedNote({ ...note }); setMessage('') }
+    try { localStorage.setItem(key, JSON.stringify(note)); localStorage.removeItem(draftKey); setSavedNote({ ...note }); setMessage('개인 메모를 저장했어요.') }
     catch { setMessage('메모를 저장할 수 없습니다.') }
   }
   function erase() {
-    try { localStorage.removeItem(key); setNote({ ...emptyNote, place: townName }); setSavedNote(null); setMessage('메모를 삭제했습니다.') }
+    try { localStorage.removeItem(key); localStorage.removeItem(draftKey); setNote({ ...emptyNote, place: townName }); setSavedNote(null); setMessage('메모를 삭제했습니다.') }
     catch { setMessage('메모를 삭제할 수 없습니다.') }
   }
 

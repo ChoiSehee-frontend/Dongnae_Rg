@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:data": "node scripts/check-v55.mjs && node scripts/check-v551.mjs && node scripts/check-map-v552.mjs && node scripts/check-life-finder.mjs && node scripts/check-project-map.mjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

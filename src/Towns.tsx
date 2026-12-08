@@ -1,4 +1,5 @@
-import { TownWorkspace } from './TownWorkspace'
+import { ResidentExplorer } from './ResidentExplorer'
+import { ResidentStudio } from './ResidentStudio'
 import {useEffect,useState} from 'react'
 import {GeoJSON,useMap} from 'react-leaflet'
 import L from 'leaflet'
@@ -50,5 +51,5 @@ export function TownHome({id}:{id:string}){
  useEffect(()=>{window.scrollTo(0,0)},[id])
  const boundary=geo.features.find(f=>f.properties.adm_cd2===id)
  if(!town || !boundary)return <main className="story"><a href="#pohang">포항 지도에서 다시 선택</a></main>
- return <TownWorkspace town={town} boundary={boundary} plans={plans} attribution={credit}/>
+ return town.name === '흥해읍' ? <ResidentStudio town={town} boundary={boundary} attribution={credit}/> : <ResidentExplorer town={town} boundary={boundary} plans={plans} attribution={credit}/>
 }
